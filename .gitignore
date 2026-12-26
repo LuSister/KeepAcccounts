@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+*.token
+*.key
+*.pem
+*.p12
+*.pfx
+.gh_pat
