@@ -6,7 +6,7 @@
 
 - 仓库：https://github.com/LuSister/KeepAcccounts
 - 地址：https://lusister.github.io/KeepAcccounts/
-- 如果打开显示 404：请先到仓库 `Settings → Pages`，将 `Build and deployment` 的 `Source` 选为 **Deploy from a branch**，`Branch` 选 **main**、目录选 **/ (root)** 并保存，等待约 1 分钟生成后再打开。
+- 已启用 GitHub Pages，手机和电脑都可以直接打开；如遇缓存可稍等片刻后刷新。
 - 也可以把仓库根目录的 `index.html` 保存到手机，直接用浏览器离线打开；文件不依赖其他本地资源。
 
 ## 功能
