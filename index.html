@@ -582,6 +582,7 @@
       background: rgba(255, 252, 251, .9); box-shadow: var(--shadow-soft);
       color: var(--ink-soft); font-size: 12px; line-height: 1.95; backdrop-filter: blur(10px);
     }
+    .reading-guide-body b { color: var(--accent); font-weight: 600; word-break: break-all; }
     @media (max-width: 720px) {
       .reading-guide { margin-bottom: 12px; }
       .reading-guide-body { padding: 14px 16px; border-radius: 18px; }
@@ -845,6 +846,7 @@
         · 分类环图和列表都可点击，随后查看对应明细。<br>
         · 页面已内嵌全部账本数据，可离线打开；内嵌账本保持只读。<br>
         · 点击右下角「记一笔」新增的记录，只保存在当前浏览器，不会同步到其他设备或 GitHub。<br>
+        · 手机快捷入口：在页面网址后加 <b>?add=1</b>，打开就会直接弹出记账表单；还可追加 <b>&amp;type=支出&amp;amount=25&amp;category=餐饮&amp;note=午餐</b> 预填内容。<br>
         · 预算设置同样只保存在当前浏览器，不会写回账本。
       </div>
     </details>
@@ -1617,6 +1619,8 @@
       const type = currentEntryType(), select = $("entryCategory");
       const fromData = state.rows.filter(function (r) { return r.type === type; }).map(function (r) { return r.category; });
       const categories = Array.from(new Set((ENTRY_CATEGORY_DEFAULTS[type] || []).concat(fromData)));
+      const wanted = selected ? String(selected).slice(0, 30) : "";
+      if (wanted && categories.indexOf(wanted) === -1) categories.push(wanted);
       select.textContent = "";
       const placeholder = document.createElement("option");
       placeholder.value = ""; placeholder.textContent = "选择分类"; placeholder.disabled = true;
@@ -1625,24 +1629,63 @@
         const option = document.createElement("option");
         option.value = name; option.textContent = name; select.appendChild(option);
       });
-      select.value = selected && categories.indexOf(selected) !== -1 ? selected : "";
+      select.value = wanted && categories.indexOf(wanted) !== -1 ? wanted : "";
     }
-    function setEntryType(type) {
+    function setEntryType(type, selectedCategory) {
       document.querySelectorAll(".entry-type-btn").forEach(function (btn) {
         const active = btn.dataset.type === type;
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-pressed", String(active));
       });
-      fillEntryCategories("");
+      fillEntryCategories(selectedCategory || "");
     }
-    function openEntry() {
+    function readShortcutPrefill() {
+      let params;
+      try { params = new URLSearchParams(window.location.search || ""); } catch (error) { return { open: false }; }
+      const flag = String(params.get("add") || params.get("quick") || params.get("action") || "").trim().toLowerCase();
+      const hasFlag = ["1", "true", "yes", "new", "add"].indexOf(flag) !== -1;
+      const hasPrefill = ["amount", "type", "category", "note", "date"].some(function (key) { return params.has(key); });
+      if (!hasFlag && !hasPrefill) return { open: false };
+      const prefill = { open: true };
+      const typeRaw = String(params.get("type") || "").trim().toLowerCase();
+      if (["收入", "income", "in", "收"].indexOf(typeRaw) !== -1) prefill.type = "收入";
+      else if (["支出", "expense", "out", "支"].indexOf(typeRaw) !== -1) prefill.type = "支出";
+      const amountRaw = String(params.get("amount") || "").replace(/[¥￥,\s]/g, "");
+      if (amountRaw) {
+        const amount = Number(amountRaw);
+        if (Number.isFinite(amount) && amount > 0 && amount <= 99999999.99) prefill.amount = String(Math.round((amount + Number.EPSILON) * 100) / 100);
+      }
+      const categoryRaw = String(params.get("category") || "").trim();
+      if (categoryRaw) prefill.category = categoryRaw.slice(0, 30);
+      const noteRaw = String(params.get("note") || "").trim();
+      if (noteRaw) prefill.note = noteRaw.slice(0, 60);
+      const dateRaw = String(params.get("date") || "").trim(), parsedDate = parseDate(dateRaw);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateRaw) && parsedDate && dateKey(parsedDate) === dateRaw) prefill.date = dateRaw;
+      return prefill;
+    }
+    function clearShortcutParams() {
+      try {
+        const url = new URL(window.location.href);
+        ["add", "quick", "action", "amount", "type", "category", "note", "date"].forEach(function (key) { url.searchParams.delete(key); });
+        if (window.history && typeof window.history.replaceState === "function") window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (error) {}
+    }
+    function openEntry(prefill) {
+      const opts = prefill && typeof prefill === "object" && !("preventDefault" in prefill) ? prefill : {};
       entryReturnFocus = document.activeElement;
       $("entryForm").reset();
       $("entryAmount").value = "";
       $("entryNote").value = "";
       $("entryDate").value = dateKey(new Date());
       setEntryStatus("", false);
-      setEntryType("支出");
+      const type = opts.type === "收入" ? "收入" : "支出";
+      setEntryType(type, opts.category || "");
+      if (opts.amount !== undefined && opts.amount !== null && opts.amount !== "") $("entryAmount").value = String(opts.amount);
+      if (opts.date) {
+        const parsed = parseDate(opts.date);
+        if (parsed && dateKey(parsed) === opts.date) $("entryDate").value = opts.date;
+      }
+      if (opts.note) $("entryNote").value = String(opts.note).slice(0, 60);
       $("entryModal").hidden = false;
       document.body.style.overflow = "hidden";
       setTimeout(function () { $("entryAmount").focus(); }, 40);
@@ -1784,7 +1827,7 @@
       state.budgets[key] = amount; safeStorage.set(BUDGET_KEY, state.budgets); safeStorage.remove(BUDGET_KEY + "_draft_" + key); renderBudget();
       $("budgetStatus").textContent = "预算已保存，这个月一起从容记账。"; renderBudget();
     });
-    $("quickAddBtn").addEventListener("click", openEntry);
+    $("quickAddBtn").addEventListener("click", function () { openEntry(); });
     $("closeEntryBtn").addEventListener("click", closeEntry);
     $("entryModal").addEventListener("click", function (e) { if (e.target === this) closeEntry(); });
     document.querySelectorAll(".entry-type-btn").forEach(function (btn) {
@@ -1810,7 +1853,12 @@
       const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "支出明细_" + period().label + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
-    reload(true);
+    const shortcutPrefill = readShortcutPrefill();
+    reload(true).then(function () {
+      if (!shortcutPrefill.open || !state.rows.length) return;
+      openEntry(shortcutPrefill);
+      clearShortcutParams();
+    });
   })();
   </script>
 </body>
