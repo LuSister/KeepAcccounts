@@ -588,6 +588,72 @@
       .reading-guide-body { padding: 14px 16px; border-radius: 18px; }
     }
 
+    /* ===== 日历下方当日明细 ===== */
+    .calendar-day { gap: 2px; }
+    .calendar-day-income { min-height: 11px; color: var(--green-deep); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calendar-day.selected .calendar-day-income { color: #43304b; }
+    .day-ledger-panel {
+      background: linear-gradient(165deg, rgba(255, 253, 251, .94), rgba(255, 247, 252, .84));
+    }
+    .day-ledger-head { align-items: flex-start; }
+    .day-ledger-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .day-ledger-title-row .panel-title { font-size: 22px; letter-spacing: .03em; }
+    .day-ledger-weekday {
+      display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px;
+      border-radius: 999px; background: var(--accent-pale); color: var(--accent);
+      font-size: 10px; font-weight: 600; letter-spacing: .04em;
+    }
+    .day-ledger-receipt-btn {
+      flex: none; min-height: 34px; padding: 0 13px; border: 1px solid var(--line);
+      border-radius: 999px; background: rgba(255, 255, 255, .68); color: var(--accent);
+      font-size: 11px; font-weight: 600; cursor: pointer; transition: background .18s ease, transform .18s ease;
+    }
+    .day-ledger-receipt-btn:hover { background: var(--accent-pale); transform: translateY(-1px); }
+    .day-ledger-totals {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+      margin: 13px 26px 0; padding-bottom: 13px;
+      border-bottom: 1px dashed rgba(177, 134, 173, .24);
+      color: var(--muted); font-size: 12px;
+    }
+    .day-ledger-totals b { margin-left: 3px; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day-ledger-totals .income b { color: var(--green-deep); }
+    .day-ledger-totals .expense b { color: var(--coral); }
+    .day-ledger-totals .balance b.negative { color: var(--coral); }
+    .day-ledger-list { display: grid; padding: 7px 26px 19px; }
+    .day-ledger-list[hidden], .day-ledger-empty[hidden] { display: none; }
+    .day-tx { display: flex; align-items: center; gap: 13px; padding: 14px 0; border-bottom: 1px dashed rgba(177, 134, 173, .2); }
+    .day-tx:last-child { border-bottom: 0; padding-bottom: 5px; }
+    .day-tx-icon {
+      display: grid; place-items: center; flex: none; width: 46px; height: 46px;
+      border-radius: 15px; background: var(--accent-pale); color: var(--ink-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .day-tx-icon .icon { width: 23px; height: 23px; stroke-width: 1.6; }
+    .day-tx-info { display: grid; flex: 1; gap: 3px; min-width: 0; }
+    .day-tx-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .day-tx-title { color: var(--ink); font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: .02em; }
+    .day-tx-note { overflow: hidden; color: var(--ink-soft); font-size: 12px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+    .day-tx-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .day-tx-amount { flex: none; color: var(--coral); font-family: var(--serif); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+    .day-tx-amount.income { color: var(--green-deep); }
+    .day-ledger-empty {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 26px 18px 34px; color: var(--muted); font-size: 12px; line-height: 1.7; text-align: center;
+    }
+    .day-ledger-empty .icon { width: 28px; height: 28px; color: #d7bce8; }
+    @media (max-width: 720px) {
+      .day-ledger-head { padding: 18px 18px 0; gap: 10px; }
+      .day-ledger-title-row .panel-title { font-size: 20px; }
+      .day-ledger-receipt-btn { min-height: 32px; padding: 0 10px; font-size: 10px; }
+      .day-ledger-totals { margin: 11px 18px 0; padding-bottom: 11px; gap: 7px 14px; }
+      .day-ledger-list { padding: 5px 18px 16px; }
+      .day-tx { gap: 11px; padding: 13px 0; }
+      .day-tx-icon { width: 42px; height: 42px; border-radius: 14px; }
+      .day-tx-icon .icon { width: 21px; height: 21px; }
+      .day-tx-title { font-size: 15px; }
+      .day-tx-amount { font-size: 16px; }
+    }
+
     /* ===== 本机记账入口 ===== */
     .page { padding-bottom: 116px; }
     .quick-add-fab {
@@ -820,6 +886,15 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></symbol>
       <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="8" rx="2" ry="3"/><ellipse cx="17" cy="8" rx="2" ry="3"/><ellipse cx="4.5" cy="14" rx="2" ry="2.5"/><ellipse cx="19.5" cy="14" rx="2" ry="2.5"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 3s-4-1-4-3Z"/></symbol>
+      <symbol id="i-food" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M6 20h12"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></symbol>
+      <symbol id="i-ride" viewBox="0 0 24 24"><path d="M5 14 7 8h10l2 6"/><rect height="6" rx="2" width="18" x="3" y="13"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M6 13h12"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><rect height="11" rx="5" width="19" x="2.5" y="7"/><path d="M8 10v4M6 12h4M15.5 11h.01M18 13.5h.01"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h14v16H7a2 2 0 0 1-2-2V4Z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 6l-1-1.4a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect height="4" rx="1" width="18" x="3" y="8"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-4 0-6-2-4-4s4 1 4 4Zm0 0c4 0 6-2 4-4s-4 1-4 4Z"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
     </defs>
   </svg>
 
@@ -841,7 +916,7 @@
       </summary>
       <div class="reading-guide-body">
         · 「每日」看当天，也可与前一天比较；同一天支出合在一张小票内。<br>
-        · 「每月」通过月历查看每天支出，不再显示小票。<br>
+        · 「每月」点击月历上的任意日期，下方即时显示当天收支明细；可再点「查看当天小票」切换小票视图。<br>
         · 「每年」查看年度结余和 12 个月收支清单，点击月份可跳转。<br>
         · 分类环图和列表都可点击，随后查看对应明细。<br>
         · 页面已内嵌全部账本数据，可离线打开；内嵌账本保持只读。<br>
@@ -932,7 +1007,7 @@
           <div class="panel-head">
             <div>
               <h2 class="panel-title" id="calendarTitle">月历账单</h2>
-              <p class="panel-subtitle" id="calendarSubtitle">点击日期查看当天支出，玫粉色数字为当日支出。</p>
+              <p class="panel-subtitle" id="calendarSubtitle">点击日期查看下方明细，玫粉色为支出，薄荷绿为收入。</p>
             </div>
             <div class="calendar-nav">
               <button aria-label="上个月" id="prevCalendarMonth" type="button">‹</button>
@@ -947,14 +1022,28 @@
           </div>
           <div aria-hidden="true" class="calendar-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
           <div aria-label="月历支出" class="calendar-grid" id="calendarGrid" role="grid"></div>
-          <div class="calendar-day-summary">
-            <div class="calendar-selected-title"><strong id="calendarSelectedLabel">所选日期</strong><span id="calendarSelectedDate">—</span></div>
-            <div class="calendar-day-totals">
-              <span class="income">收 <b id="calendarDayIncome">—</b></span>
-              <span class="expense">支 <b id="calendarDayExpense">—</b></span>
-              <span>余 <b id="calendarDayBalance">—</b></span>
+        </article>
+
+        <article class="panel day-ledger-panel" id="dayLedgerPanel" hidden>
+          <div class="panel-head day-ledger-head">
+            <div>
+              <div class="day-ledger-title-row">
+                <h2 class="panel-title" id="dayLedgerTitle">—</h2>
+                <span class="day-ledger-weekday" id="dayLedgerWeekday">—</span>
+              </div>
+              <p class="panel-subtitle" id="dayLedgerSubtitle">点击日期查看当天明细。</p>
             </div>
-            <button class="text-btn" id="viewSelectedDay" type="button">查看当天明细</button>
+            <button class="day-ledger-receipt-btn" id="viewSelectedDay" type="button">查看当天小票</button>
+          </div>
+          <div class="day-ledger-totals">
+            <span class="income">收 <b id="calendarDayIncome">—</b></span>
+            <span class="expense">支 <b id="calendarDayExpense">—</b></span>
+            <span class="balance">余 <b id="calendarDayBalance">—</b></span>
+          </div>
+          <div aria-label="所选日期明细" aria-live="polite" class="day-ledger-list" id="dayLedgerList"></div>
+          <div class="day-ledger-empty" id="dayLedgerEmpty" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
+            <div>这一天还没有记账。选一天看看，或点右下角「记一笔」。</div>
           </div>
         </article>
 
@@ -1115,6 +1204,7 @@
     };
     const $ = function (id) { return document.getElementById(id); };
     const money = function (n) { return "¥" + Number(n || 0).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    const balanceMoney = function (n) { n = Number(n || 0); return (n < 0 ? "-" : "") + money(Math.abs(n)); };
     const shortMoney = function (n) {
       n = Number(n || 0);
       if (Math.abs(n) >= 10000) return "¥" + (n / 10000).toFixed(1).replace(/\.0$/, "") + "万";
@@ -1192,6 +1282,19 @@
       for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
       return COLORS[h % COLORS.length];
     };
+    const CATEGORY_ICON_MAP = {};
+    [
+      [["餐饮", "饮品", "零食", "水果"], "i-food"],
+      [["交通", "汽车", "旅行"], "i-ride"],
+      [["购物", "日用", "服饰", "数码", "办公", "快递"], "i-bag"],
+      [["娱乐", "休闲娱乐", "游戏", "运动"], "i-play"],
+      [["学习", "书籍"], "i-book"],
+      [["医疗", "美容"], "i-heart"],
+      [["住房", "家庭", "维修", "通讯"], "i-home"],
+      [["工资", "年终奖", "红包", "礼金", "礼品", "社交", "捐赠"], "i-gift"],
+      [["宠物"], "i-paw"]
+    ].forEach(function (pair) { pair[0].forEach(function (name) { CATEGORY_ICON_MAP[name] = pair[1]; }); });
+    const categoryIcon = function (name) { return CATEGORY_ICON_MAP[name] || "i-receipt"; };
     const groupCategories = function (rows) {
       const map = new Map();
       rows.forEach(function (r) {
@@ -1264,6 +1367,7 @@
       });
       $("detailPanel").hidden = state.mode === "month";
       $("calendarPanel").hidden = state.mode === "year";
+      $("dayLedgerPanel").hidden = state.mode !== "month";
     }
     function renderCalendar() {
       const y = state.anchor.getFullYear(), m = state.anchor.getMonth();
@@ -1273,7 +1377,7 @@
       $("calendarTitle").textContent = y + "年" + (m + 1) + "月";
       $("calendarIncome").textContent = money(monthIncome);
       $("calendarExpense").textContent = money(monthExpense);
-      $("calendarBalance").textContent = money(monthIncome - monthExpense);
+      $("calendarBalance").textContent = balanceMoney(monthIncome - monthExpense);
 
       const dayMap = new Map();
       state.rows.forEach(function (r) {
@@ -1305,24 +1409,57 @@
         if (key === selectedKey) btn.classList.add("selected");
         if (key === todayKey) btn.classList.add("today");
         if (totals.expense > 0) btn.classList.add("has-expense");
-        btn.setAttribute("aria-label", key + "，支出" + money(totals.expense) + "，点击查看");
-        btn.title = key + " · 支出 " + money(totals.expense);
+        btn.setAttribute("aria-label", key + "，收入" + money(totals.income) + "，支出" + money(totals.expense) + "，点击查看当天明细");
+        btn.title = key + " · 收入 " + money(totals.income) + " · 支出 " + money(totals.expense);
         const num = document.createElement("span"); num.className = "calendar-day-number"; num.textContent = String(day); btn.appendChild(num);
         if (totals.expense > 0) {
           const amount = document.createElement("span"); amount.className = "calendar-day-expense"; amount.textContent = "-" + compactMoney(totals.expense); btn.appendChild(amount);
         }
+        if (totals.income > 0) {
+          const income = document.createElement("span"); income.className = "calendar-day-income"; income.textContent = "+" + compactMoney(totals.income); btn.appendChild(income);
+        }
         btn.addEventListener("click", function () {
-          state.anchor = date; state.mode = "day"; state.category = null; state.page = 1; render();
+          state.anchor = date; state.category = null; state.page = 1; render();
         });
         grid.appendChild(btn);
       }
 
       const selectedTotals = dayMap.get(selectedKey) || { income: 0, expense: 0 };
-      $("calendarSelectedLabel").textContent = selectedKey === todayKey ? "今天" : ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][selected.getDay()];
-      $("calendarSelectedDate").textContent = selectedKey;
+      const selectedRows = state.rows.filter(function (r) { return r.date && dateKey(r.date) === selectedKey; }).sort(function (a, b) { return b.time.localeCompare(a.time) || b.amount - a.amount; });
+      $("dayLedgerTitle").textContent = (selected.getMonth() + 1) + "月" + selected.getDate() + "日";
+      $("dayLedgerWeekday").textContent = (selectedKey === todayKey ? "今天 · " : "") + ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][selected.getDay()];
+      $("dayLedgerSubtitle").textContent = selected.getFullYear() + "年" + (selected.getMonth() + 1) + "月" + selected.getDate() + "日 · " + selectedRows.length + " 笔明细";
       $("calendarDayIncome").textContent = money(selectedTotals.income);
       $("calendarDayExpense").textContent = money(selectedTotals.expense);
-      $("calendarDayBalance").textContent = money(selectedTotals.income - selectedTotals.expense);
+      const selectedBalance = selectedTotals.income - selectedTotals.expense;
+      $("calendarDayBalance").textContent = balanceMoney(selectedBalance);
+      $("calendarDayBalance").classList.toggle("negative", selectedBalance < 0);
+      const list = $("dayLedgerList"); list.textContent = "";
+      list.hidden = selectedRows.length === 0;
+      $("dayLedgerEmpty").hidden = selectedRows.length > 0;
+      selectedRows.forEach(function (r) {
+        const item = document.createElement("div"); item.className = "day-tx";
+        const iconBox = document.createElement("span"); iconBox.className = "day-tx-icon";
+        iconBox.style.background = colorFor(r.category) + "33";
+        const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg"); icon.setAttribute("class", "icon"); icon.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use"); use.setAttribute("href", "#" + categoryIcon(r.category)); icon.appendChild(use); iconBox.appendChild(icon);
+        const info = document.createElement("div"); info.className = "day-tx-info";
+        const titleRow = document.createElement("div"); titleRow.className = "day-tx-title-row";
+        const title = document.createElement("span"); title.className = "day-tx-title"; title.textContent = r.category; titleRow.appendChild(title);
+        if (r.source === LOCAL_LEDGER_SOURCE) { const badge = document.createElement("span"); badge.className = "local-badge"; badge.textContent = "本机"; titleRow.appendChild(badge); }
+        const note = document.createElement("div"); note.className = "day-tx-note"; note.textContent = r.note || (r.type === "收入" ? "一笔收入" : "一笔支出");
+        info.appendChild(titleRow); info.appendChild(note);
+        const metaBits = [];
+        const clock = r.time.slice(11, 16); if (clock) metaBits.push(clock);
+        if (r.book && r.book !== "默认账本") metaBits.push(r.book);
+        if (metaBits.length) {
+          const meta = document.createElement("div"); meta.className = "day-tx-meta";
+          meta.textContent = metaBits.join(" · "); info.appendChild(meta);
+        }
+        const amount = document.createElement("div"); amount.className = "day-tx-amount" + (r.type === "收入" ? " income" : "");
+        amount.textContent = (r.type === "收入" ? "+" : "-") + money(r.amount);
+        item.appendChild(iconBox); item.appendChild(info); item.appendChild(amount); list.appendChild(item);
+      });
     }
     function renderCategories() {
       const p = period(), rows = expenseRows(state.rows, p.start, p.end), groups = groupCategories(rows), total = sum(rows, function () { return true; });
@@ -1545,7 +1682,7 @@
         });
         details.appendChild(summary); details.appendChild(items);
         const summaryBox = document.createElement("div"); summaryBox.className = "receipt-summary";
-        [["消费合计", money(sum(dayRows, function () { return true; }))], ["今日收入", money(dayIncome)], ["今日结余", money(dayIncome - sum(dayRows, function () { return true; }))]].forEach(function (pair, index) {
+        [["消费合计", money(sum(dayRows, function () { return true; }))], ["今日收入", money(dayIncome)], ["今日结余", balanceMoney(dayIncome - sum(dayRows, function () { return true; }))]].forEach(function (pair, index) {
           const row = document.createElement("div"); row.className = "receipt-summary-row" + (index === 2 ? " balance" : "");
           const label = document.createElement("span"); label.textContent = pair[0] + "：";
           const value = document.createElement("span"); value.textContent = pair[1];
@@ -1585,7 +1722,7 @@
       const income = sum(incomeRows(state.rows, start, end), function () { return true; });
       const balance = income - spent, maxAmount = Math.max(spent, income, 1);
       $("budgetMonthLabel").textContent = (state.anchor.getMonth() + 1) + "月账单";
-      $("budgetBalance").textContent = money(balance);
+      $("budgetBalance").textContent = balanceMoney(balance);
       $("budgetBalance").classList.toggle("negative", balance < 0);
       $("budgetSpent").textContent = "-" + money(spent);
       $("budgetIncome").textContent = money(income);
@@ -1764,7 +1901,7 @@
       }
       closeEntry();
       state.anchor = parsed;
-      state.mode = type === "支出" ? "day" : "month";
+      state.mode = "month";
       state.category = null; state.search = ""; state.page = 1;
       $("searchInput").value = "";
       await reload(false);
@@ -1801,7 +1938,8 @@
       state.mode = "month"; state.category = null; state.page = 1; render();
     });
     $("todayCalendar").addEventListener("click", function () {
-      state.anchor = new Date(); state.mode = "day"; state.category = null; state.page = 1; render();
+      state.anchor = new Date(); if (state.mode === "year") state.mode = "month";
+      state.category = null; state.page = 1; render();
     });
     $("viewSelectedDay").addEventListener("click", function () {
       state.mode = "day"; state.category = null; state.page = 1; render();
