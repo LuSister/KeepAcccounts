@@ -588,6 +588,136 @@
       .reading-guide-body { padding: 14px 16px; border-radius: 18px; }
     }
 
+    /* ===== 每日打卡 ===== */
+    .checkin-panel {
+      position: relative;
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(255, 249, 252, .96), rgba(242, 249, 255, .9) 50%, rgba(253, 250, 236, .92));
+      border-color: rgba(255, 255, 255, .94);
+    }
+    .checkin-panel::before {
+      content: ""; position: absolute; right: -70px; top: -150px; width: 260px; height: 260px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(248, 191, 214, .42), transparent 68%);
+      pointer-events: none;
+    }
+    .checkin-head {
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 22px 26px 0;
+    }
+    .checkin-heading { display: flex; align-items: center; gap: 13px; flex: 1 1 auto; min-width: 0; }
+    .checkin-emblem {
+      display: grid; place-items: center; flex: none; width: 48px; height: 48px;
+      border-radius: 16px; color: #6f4a7e;
+      background: linear-gradient(135deg, #f9bfd6, #d9bbf1);
+      box-shadow: 0 8px 18px rgba(190, 125, 170, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .checkin-emblem .icon { width: 24px; height: 24px; }
+    .checkin-title { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: .04em; }
+    .checkin-subtitle { margin: 5px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+    .checkin-subtitle.error { color: var(--coral); }
+    .checkin-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      flex: none; min-height: 46px; padding: 0 22px; border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 999px; background: linear-gradient(135deg, #f7b6cf, #d8b8ef);
+      color: #45304d; font-size: 14px; font-weight: 700; letter-spacing: .03em;
+      box-shadow: 0 10px 22px rgba(190, 125, 170, .26); cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .checkin-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(190, 125, 170, .32); }
+    .checkin-btn:active:not(:disabled) { transform: translateY(0) scale(.98); }
+    .checkin-btn .icon { width: 18px; height: 18px; }
+    .checkin-btn:disabled, .checkin-btn.checked {
+      cursor: default; color: #2f6e61;
+      background: linear-gradient(135deg, #c3eee1, #a8e3d4);
+      box-shadow: 0 8px 18px rgba(74, 167, 149, .18);
+    }
+    .checkin-body {
+      position: relative; display: grid; grid-template-columns: minmax(280px, .95fr) minmax(0, 1.35fr);
+      gap: 18px; padding: 18px 26px 24px;
+    }
+    .checkin-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-content: start; }
+    .checkin-stat {
+      padding: 12px 8px; border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 15px; background: rgba(255, 253, 252, .72); text-align: center;
+    }
+    .checkin-stat span { display: block; color: var(--muted); font-size: 10px; letter-spacing: .04em; white-space: nowrap; }
+    .checkin-stat strong {
+      display: block; margin-top: 5px; color: var(--ink); font-family: var(--serif);
+      font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .checkin-stat:nth-child(1) strong { color: var(--accent); }
+    .checkin-week {
+      grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 5px;
+      margin-top: 6px; padding: 10px 11px; border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 15px; background: rgba(255, 253, 252, .56);
+    }
+    .checkin-day { display: grid; justify-items: center; gap: 5px; flex: 1; min-width: 0; color: var(--muted); font-size: 9px; }
+    .checkin-day-dot {
+      display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+      border: 1px dashed rgba(177, 134, 173, .35); background: rgba(255, 255, 255, .5);
+      color: transparent; font-size: 12px; line-height: 1;
+    }
+    .checkin-day.done { color: var(--accent); }
+    .checkin-day.done .checkin-day-dot {
+      border: 0; color: #523a58; font-weight: 700;
+      background: linear-gradient(135deg, #f7b6cf, #d9bbf1);
+      box-shadow: 0 4px 10px rgba(190, 125, 170, .22);
+    }
+    .checkin-day.today .checkin-day-label { color: var(--accent); font-weight: 700; }
+    .checkin-day.today .checkin-day-dot { outline: 2px solid rgba(157, 79, 131, .22); outline-offset: 2px; }
+    .checkin-quote {
+      position: relative; display: flex; flex-direction: column; justify-content: center;
+      min-height: 142px; padding: 18px 22px 17px 26px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .92); border-radius: 20px;
+      background: linear-gradient(135deg, rgba(251, 226, 240, .65), rgba(238, 235, 253, .65));
+    }
+    .checkin-quote::before {
+      content: "“"; position: absolute; right: 18px; top: -16px;
+      color: rgba(157, 79, 131, .12); font-family: Georgia, "Times New Roman", serif;
+      font-size: 112px; line-height: 1; pointer-events: none;
+    }
+    .checkin-quote-kicker {
+      display: flex; align-items: center; gap: 6px; color: var(--accent);
+      font-size: 10px; font-weight: 700; letter-spacing: .12em;
+    }
+    .checkin-quote-kicker .icon { width: 14px; height: 14px; }
+    .checkin-quote-text {
+      position: relative; z-index: 1; margin: 8px 0 12px; color: var(--ink);
+      font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.75; letter-spacing: .03em;
+    }
+    .checkin-quote-sign { position: relative; z-index: 1; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+    .checkin-quote:not(.unlocked) { border-style: dashed; }
+    .checkin-quote:not(.unlocked) .checkin-quote-text { color: var(--ink-soft); font-weight: 500; }
+    .checkin-quote.unlocked {
+      border-color: rgba(248, 191, 214, .64);
+      background: linear-gradient(135deg, rgba(255, 242, 248, .94), rgba(241, 245, 255, .92));
+    }
+    .checkin-quote.unlocked .checkin-quote-text { color: #49314f; }
+    .checkin-quote.quote-pop { animation: quote-pop .55s cubic-bezier(.2, .7, .2, 1); }
+    @keyframes quote-pop {
+      0% { transform: translateY(3px) scale(.985); opacity: .72; }
+      55% { transform: translateY(-2px) scale(1.012); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @media (max-width: 720px) {
+      .checkin-panel { margin-top: 14px; }
+      .checkin-head { flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 18px 18px 0; }
+      .checkin-heading { flex: 1 1 100%; align-items: flex-start; gap: 10px; }
+      .checkin-emblem { width: 42px; height: 42px; border-radius: 14px; }
+      .checkin-emblem .icon { width: 21px; height: 21px; }
+      .checkin-title { font-size: 19px; }
+      .checkin-subtitle { font-size: 11px; }
+      .checkin-btn { flex: 1 1 100%; width: 100%; min-height: 42px; padding: 0 16px; font-size: 13px; }
+      .checkin-body { grid-template-columns: 1fr; gap: 12px; padding: 14px 18px 18px; }
+      .checkin-stat { padding: 10px 6px; }
+      .checkin-stat strong { font-size: 17px; }
+      .checkin-quote { min-height: 0; padding: 16px 18px 16px 20px; }
+      .checkin-quote-text { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .checkin-quote.quote-pop { animation: none; }
+    }
+
     /* ===== 日历下方当日明细 ===== */
     .calendar-day { gap: 2px; }
     .calendar-day-income { min-height: 11px; color: var(--green-deep); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -886,6 +1016,7 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></symbol>
       <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="8" rx="2" ry="3"/><ellipse cx="17" cy="8" rx="2" ry="3"/><ellipse cx="4.5" cy="14" rx="2" ry="2.5"/><ellipse cx="19.5" cy="14" rx="2" ry="2.5"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 3s-4-1-4-3Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
       <symbol id="i-food" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M6 20h12"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></symbol>
       <symbol id="i-ride" viewBox="0 0 24 24"><path d="M5 14 7 8h10l2 6"/><rect height="6" rx="2" width="18" x="3" y="13"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M6 13h12"/></symbol>
       <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
@@ -918,6 +1049,7 @@
         · 「每日」看当天，也可与前一天比较；同一天支出合在一张小票内。<br>
         · 「每月」点击月历上的任意日期，下方即时显示当天收支明细；可再点「查看当天小票」切换小票视图。<br>
         · 「每年」查看年度结余和 12 个月收支清单，点击月份可跳转。<br>
+        · 每天点一次「今日打卡」，会收下一句今天的鼓励；打卡记录只保存在当前浏览器。<br>
         · 分类环图和列表都可点击，随后查看对应明细。<br>
         · 页面已内嵌全部账本数据，可离线打开；内嵌账本保持只读。<br>
         · 点击右下角「记一笔」新增的记录，只保存在当前浏览器，不会同步到其他设备或 GitHub。<br>
@@ -959,6 +1091,35 @@
         </g>
       </svg>
     </header>
+
+    <section aria-labelledby="checkinTitle" class="panel checkin-panel" id="checkinPanel">
+      <div class="checkin-head">
+        <div class="checkin-heading">
+          <span aria-hidden="true" class="checkin-emblem"><svg class="icon"><use href="#i-spark"/></svg></span>
+          <div>
+            <h2 class="checkin-title" id="checkinTitle">每日打卡</h2>
+            <p aria-live="polite" class="checkin-subtitle" id="checkinSubtitle" role="status">每天点一下，收下一句只属于今天的话。</p>
+          </div>
+        </div>
+        <button aria-describedby="checkinSubtitle checkinQuoteText" class="checkin-btn" id="checkinBtn" type="button">
+          <svg aria-hidden="true" class="icon"><use href="#i-spark" id="checkinBtnIcon"/></svg>
+          <span id="checkinBtnText">今日打卡</span>
+        </button>
+      </div>
+      <div class="checkin-body">
+        <div class="checkin-progress">
+          <div class="checkin-stat"><span>连续打卡</span><strong id="checkinStreak">0 天</strong></div>
+          <div class="checkin-stat"><span>累计打卡</span><strong id="checkinTotal">0 天</strong></div>
+          <div class="checkin-stat"><span>最长连续</span><strong id="checkinBest">0 天</strong></div>
+          <div aria-label="最近 7 天打卡" class="checkin-week" id="checkinWeek"></div>
+        </div>
+        <div aria-live="polite" class="checkin-quote" id="checkinQuote">
+          <div class="checkin-quote-kicker"><svg aria-hidden="true" class="icon"><use href="#i-spark"/></svg><span id="checkinQuoteKicker">今日一句 · 待拆封</span></div>
+          <p class="checkin-quote-text" id="checkinQuoteText">今天的一句鼓励，等你打卡后拆开。</p>
+          <span class="checkin-quote-sign" id="checkinQuoteSign">打卡后，送给今天的你</span>
+        </div>
+      </div>
+    </section>
 
     <section aria-label="账本筛选" class="toolbar">
       <div aria-label="统计周期" class="mode-tabs" role="tablist">
@@ -1202,6 +1363,49 @@
       支出: ["餐饮", "饮品", "零食", "水果", "交通", "购物", "日用", "服饰", "美容", "医疗", "学习", "书籍", "旅行", "休闲娱乐", "娱乐", "游戏", "运动", "社交", "礼品", "礼金", "红包", "宠物", "办公", "数码", "快递", "住房", "汽车", "通讯", "家庭", "维修", "捐赠", "其它"],
       收入: ["工资", "年终奖", "红包", "其它"]
     };
+    const CHECKIN_KEY = "pingfan_checkins_v1";
+    const CHECKIN_QUOTES = [
+      "你不必一下子走很远，今天往前一小步，就已经很好。",
+      "慢一点没关系，只要还在自己的路上。",
+      "把今天过好，明天就会多一点底气。",
+      "认真生活的每一天，都在悄悄积攒好运气。",
+      "你正在成为比昨天更从容的自己。",
+      "允许自己休息，也相信自己能重新出发。",
+      "不用急着发光，先好好照顾心里的那盏灯。",
+      "所有的坚持，都会在某个时刻轻轻回应你。",
+      "今天能完成一件小事，就值得为自己鼓掌。",
+      "别让昨天的遗憾，挡住今天新的风景。",
+      "你走过的每一步，都算数。",
+      "生活偶尔会绕路，但不会一直把你困在原地。",
+      "先迈出眼前这一步，路会在脚下慢慢清晰。",
+      "愿你带着一点勇敢，去迎接今天的未知。",
+      "把心放宽一些，好消息正在来的路上。",
+      "你有自己的时区，不必追赶别人的时钟。",
+      "好好吃饭，好好睡觉，也是在为梦想蓄力。",
+      "即使今天只前进了一厘米，也是在与昨天告别。",
+      "别低估日复一日的温柔坚持。",
+      "那些看似普通的日子，正慢慢托起不普通的你。",
+      "今天也请相信自己，值得被生活好好对待。",
+      "有些答案不会立刻出现，但每一步都作数。",
+      "把注意力放回自己身上，你比想象中更有力量。",
+      "慢慢来，是对自己最踏实的信任。",
+      "愿你在琐碎的日常里，也能发现小小的亮光。",
+      "偶尔情绪低落，不代表你会一直停在这里。",
+      "走过去，前面也许就是一片晴天。",
+      "你不需要很完美，才配得上努力和掌声。",
+      "每一次重新开始，都是给未来的一次机会。",
+      "把今天能做的做好，时间会替你收藏答案。",
+      "就算慢一点，也别忘了欣赏沿途的风景。",
+      "把愿望种进今天，用行动给它浇水。",
+      "你认真对待自己的样子，本身就很有光。",
+      "先完成，再完美；先出发，再找方向。",
+      "有些成长没有掌声，但你已经走了很远。",
+      "请相信，普通的你也在认真地改变世界的一角。",
+      "给今天的自己一点耐心，好运正在排队。",
+      "不必和谁比较，你的节奏就是最好的节奏。",
+      "今天也要留一点力气，去拥抱喜欢的生活。",
+      "风雨会过去，而你会在途中长出新的力量。"
+    ];
     const $ = function (id) { return document.getElementById(id); };
     const money = function (n) { return "¥" + Number(n || 0).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     const balanceMoney = function (n) { n = Number(n || 0); return (n < 0 ? "-" : "") + money(Math.abs(n)); };
@@ -1346,7 +1550,7 @@
       $("loading").appendChild(box);
       $("loading").classList.remove("hidden");
     }
-    function render() { renderPeriod(); renderCalendar(); renderCategories(); renderInsights(); renderDetails(); renderBudget(); }
+    function render() { renderPeriod(); renderCalendar(); renderCategories(); renderInsights(); renderDetails(); renderBudget(); renderCheckin(); }
     function renderPeriod() {
       const p = period();
       $("periodLabel").textContent = p.label;
@@ -1731,6 +1935,86 @@
       const budget = Number(state.budgets[key] || 0);
       $("budgetNote").textContent = budget > 0 ? "本月预算 " + money(budget) + " · 已使用 " + (spent / budget * 100).toFixed(1) + "%" : "本月收入 − 本月支出";
     }
+    function readCheckinDates() {
+      const stored = safeStorage.get(CHECKIN_KEY);
+      if (!Array.isArray(stored)) return [];
+      const valid = stored.filter(function (value) {
+        if (typeof value !== "string") return false;
+        const date = parseDate(value);
+        return !!date && dateKey(date) === value;
+      });
+      return Array.from(new Set(valid)).sort();
+    }
+    function saveCheckinDates(dates) {
+      try { localStorage.setItem(CHECKIN_KEY, JSON.stringify(dates)); return true; }
+      catch (error) { return false; }
+    }
+    function computeCheckinStats(dates) {
+      const set = new Set(dates), today = startOfDay(new Date());
+      let streak = 0, cursor = set.has(dateKey(today)) ? today : addDays(today, -1);
+      while (set.has(dateKey(cursor))) { streak += 1; cursor = addDays(cursor, -1); }
+      let best = 0, run = 0, previous = null;
+      dates.forEach(function (key) {
+        if (previous && dateKey(addDays(previous, 1)) === key) run += 1; else run = 1;
+        if (run > best) best = run;
+        previous = parseDate(key);
+      });
+      return { total: dates.length, streak: streak, best: best };
+    }
+    function quoteForDate(date) {
+      const dayNumber = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+      return CHECKIN_QUOTES[((dayNumber % CHECKIN_QUOTES.length) + CHECKIN_QUOTES.length) % CHECKIN_QUOTES.length];
+    }
+    function renderCheckinWeek(dates) {
+      const week = $("checkinWeek"); week.textContent = "";
+      const set = new Set(dates), today = startOfDay(new Date());
+      for (let offset = 6; offset >= 0; offset--) {
+        const date = addDays(today, -offset), key = dateKey(date), done = set.has(key);
+        const cell = document.createElement("div");
+        cell.className = "checkin-day" + (done ? " done" : "") + (offset === 0 ? " today" : "");
+        cell.title = key + (done ? " · 已打卡" : " · 未打卡");
+        cell.setAttribute("aria-label", key + (done ? "，已打卡" : "，未打卡"));
+        const label = document.createElement("span"); label.className = "checkin-day-label"; label.textContent = ["日", "一", "二", "三", "四", "五", "六"][date.getDay()];
+        const dot = document.createElement("span"); dot.className = "checkin-day-dot"; dot.textContent = done ? "✓" : "";
+        cell.appendChild(label); cell.appendChild(dot); week.appendChild(cell);
+      }
+    }
+    function renderCheckin(fresh) {
+      const dates = readCheckinDates(), today = startOfDay(new Date()), todayKey = dateKey(today);
+      const checked = dates.indexOf(todayKey) !== -1, stats = computeCheckinStats(dates), quote = quoteForDate(today);
+      const button = $("checkinBtn"); button.disabled = checked; button.classList.toggle("checked", checked);
+      $("checkinBtnText").textContent = checked ? "今日已打卡" : "今日打卡";
+      $("checkinBtnIcon").setAttribute("href", checked ? "#i-check" : "#i-spark");
+      const subtitle = $("checkinSubtitle"); subtitle.classList.remove("error");
+      subtitle.textContent = checked ? "今天的你也被好好记下了，带着这句话继续向前吧。" : (stats.streak > 0 ? "连续的火苗还在，今天也来续上吧。" : "每天点一下，收下一句只属于今天的话。");
+      $("checkinStreak").textContent = stats.streak + " 天";
+      $("checkinTotal").textContent = stats.total + " 天";
+      $("checkinBest").textContent = stats.best + " 天";
+      renderCheckinWeek(dates);
+      const quoteBox = $("checkinQuote");
+      quoteBox.classList.toggle("unlocked", checked);
+      $("checkinQuoteKicker").textContent = checked ? "今日一句" : "今日一句 · 待拆封";
+      $("checkinQuoteText").textContent = checked ? quote : "今天的一句鼓励，等你打卡后拆开。";
+      $("checkinQuoteSign").textContent = checked ? "—— 平凡之路 · 每日寄语" : "打卡后，送给今天的你";
+      if (fresh) {
+        quoteBox.classList.remove("quote-pop");
+        void quoteBox.offsetWidth;
+        quoteBox.classList.add("quote-pop");
+      }
+    }
+    function doCheckin() {
+      const todayKey = dateKey(startOfDay(new Date()));
+      const dates = readCheckinDates();
+      if (dates.indexOf(todayKey) !== -1) { renderCheckin(); return; }
+      dates.push(todayKey); dates.sort();
+      if (!saveCheckinDates(dates)) {
+        const subtitle = $("checkinSubtitle");
+        subtitle.textContent = "打卡没有保存成功，请检查当前浏览器的本地存储权限后再试一次。";
+        subtitle.classList.add("error");
+        return;
+      }
+      renderCheckin(true);
+    }
     function movePeriod(direction) {
       const a = state.anchor;
       if (state.mode === "day") state.anchor = addDays(a, direction);
@@ -1977,6 +2261,8 @@
     $("entryForm").addEventListener("submit", function (e) { e.preventDefault(); submitEntry(); });
     $("undoEntryBtn").addEventListener("click", undoLastEntry);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("entryModal").hidden) closeEntry(); });
+    $("checkinBtn").addEventListener("click", doCheckin);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) renderCheckin(); });
     $("refreshBtn").addEventListener("click", function () { reload(true); });
     $("clearCategory").addEventListener("click", function () { state.category = null; state.page = 1; renderCategories(); renderDetails(); });
     $("searchInput").addEventListener("input", function (e) { state.search = e.target.value.trim(); state.page = 1; renderDetails(); });
