@@ -586,6 +586,219 @@
       .reading-guide { margin-bottom: 12px; }
       .reading-guide-body { padding: 14px 16px; border-radius: 18px; }
     }
+
+    /* ===== 本机记账入口 ===== */
+    .page { padding-bottom: 116px; }
+    .quick-add-fab {
+      z-index: 20;
+      min-height: 54px;
+      padding: 0 22px 0 18px;
+      border: 1px solid rgba(255, 255, 255, .92);
+      background: linear-gradient(135deg, #f7b6cf 0%, #d9bbf1 100%);
+      color: #45304d;
+      font-weight: 700;
+      letter-spacing: .04em;
+      box-shadow: 0 14px 34px rgba(190, 125, 170, .38), inset 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .quick-add-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(190, 125, 170, .46), inset 0 1px 0 rgba(255, 255, 255, .6); }
+    .quick-add-fab:active { transform: translateY(0) scale(.98); }
+    .quick-add-fab .icon { width: 20px; height: 20px; stroke-width: 1.8; }
+
+    .entry-modal {
+      z-index: 40;
+      padding: 20px;
+      background: rgba(73, 59, 77, .34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .entry-modal .modal-card {
+      width: min(100%, 520px);
+      background: linear-gradient(165deg, #fffafc 0%, #fff9f4 55%, #f8f3ff 100%);
+      border: 1px solid rgba(255, 255, 255, .95);
+      box-shadow: 0 28px 80px rgba(112, 78, 118, .28);
+      overscroll-behavior: contain;
+    }
+    .entry-modal .modal-head { align-items: flex-start; padding: 24px 26px 0; }
+    .entry-modal .modal-title { color: #44324b; font-size: 24px; }
+    .entry-modal .modal-subtitle { color: var(--ink-soft); line-height: 1.6; }
+    .entry-modal .icon-btn { color: var(--ink-soft); flex: none; }
+    .entry-modal .entry-form { gap: 13px 15px; padding: 19px 26px 26px; }
+    .entry-modal .form-field label { color: var(--ink-soft); font-size: 12px; font-weight: 600; letter-spacing: .03em; }
+    .entry-modal .form-field label small { margin-left: 4px; color: var(--muted); font-weight: 400; }
+    .entry-modal .form-field input, .entry-modal .form-field select {
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1px solid rgba(177, 134, 173, .24);
+      border-radius: 14px;
+      background: #fffdfb;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .entry-modal .form-field input:focus, .entry-modal .form-field select:focus {
+      outline: 0;
+      border-color: var(--macaron-pink-deep);
+      box-shadow: 0 0 0 3px rgba(227, 125, 166, .14);
+    }
+    .entry-modal .form-field input::placeholder { color: #c9b7cd; }
+    .entry-type-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 16px;
+      background: rgba(240, 231, 244, .72);
+    }
+    .entry-type-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .entry-type-btn:hover { color: var(--accent); }
+    .entry-type-btn:active { transform: scale(.985); }
+    .entry-type-btn.active[data-type="支出"] {
+      color: #5a2a49;
+      background: linear-gradient(135deg, #f9bfd6, #f2a1c2);
+      box-shadow: 0 5px 12px rgba(227, 125, 166, .22);
+    }
+    .entry-type-btn.active[data-type="收入"] {
+      color: #1f554c;
+      background: linear-gradient(135deg, #b4e9d9, #8edbc7);
+      box-shadow: 0 5px 12px rgba(74, 167, 149, .22);
+    }
+    .entry-amount-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      border: 1px solid rgba(177, 134, 173, .24);
+      border-radius: 16px;
+      background: #fffdfb;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .entry-amount-wrap:focus-within {
+      border-color: var(--macaron-pink-deep);
+      box-shadow: 0 0 0 3px rgba(227, 125, 166, .14);
+    }
+    .entry-amount-wrap .currency { color: var(--accent); font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1; }
+    .entry-modal .entry-amount-wrap input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 2px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      line-height: 1.25;
+      outline: 0;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+    .entry-modal .entry-amount-wrap input:focus { border-color: transparent; box-shadow: none; }
+    .entry-amount-wrap input::-webkit-outer-spin-button, .entry-amount-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .entry-modal .entry-amount-wrap input::placeholder { color: #cbb9cf; }
+    .entry-storage-note {
+      grid-column: 1 / -1;
+      margin: -1px 0 0;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(251, 226, 240, .58);
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+    .entry-modal .form-actions { gap: 12px; align-items: center; margin-top: 1px; }
+    .entry-modal .form-status { flex: 1; min-height: 16px; color: var(--accent); }
+    .entry-modal .form-status.error { color: var(--coral); }
+    .entry-modal .primary-btn {
+      min-width: 142px;
+      min-height: 46px;
+      padding: 0 24px;
+      box-shadow: 0 8px 20px rgba(74, 167, 149, .23);
+      transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+    }
+    .entry-modal .primary-btn:hover { filter: brightness(1.02); transform: translateY(-1px); }
+    .entry-modal .primary-btn:active { transform: translateY(0); }
+
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-pale);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+    .entry-toast {
+      position: fixed;
+      left: 50%;
+      top: max(18px, env(safe-area-inset-top));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: calc(100vw - 28px);
+      padding: 9px 10px 9px 18px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 999px;
+      background: rgba(73, 59, 77, .95);
+      color: #fffaf7;
+      box-shadow: 0 14px 34px rgba(70, 45, 80, .28);
+      font-size: 13px;
+      line-height: 1.45;
+      transform: translateX(-50%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .entry-toast[hidden] { display: none; }
+    .entry-toast-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .entry-toast-undo {
+      flex: none;
+      min-height: 32px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f8bfd6, #d9bdf1);
+      color: #45304d;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .entry-toast-undo:hover { filter: brightness(1.03); }
+    @keyframes toast-in { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .entry-toast:not([hidden]) { animation: toast-in .22s ease-out; }
+    @media (max-width: 720px) {
+      .page { padding-bottom: 108px; }
+      .quick-add-fab { right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); min-height: 50px; padding: 0 18px 0 15px; }
+      .entry-modal { padding: 10px; }
+      .entry-modal .modal-card { border-radius: 24px; }
+      .entry-modal .modal-head { padding: 20px 18px 0; }
+      .entry-modal .entry-form { grid-template-columns: 1fr; gap: 13px; padding: 17px 18px 20px; }
+      .entry-modal .form-actions { align-items: stretch; gap: 10px; }
+      .entry-modal .form-status { min-height: 0; }
+      .entry-modal .primary-btn { width: 100%; }
+      .entry-toast { gap: 10px; padding-left: 15px; font-size: 12px; }
+    }
   </style>
 
 </head>
@@ -630,8 +843,9 @@
         · 「每月」通过月历查看每天支出，不再显示小票。<br>
         · 「每年」查看年度结余和 12 个月收支清单，点击月份可跳转。<br>
         · 分类环图和列表都可点击，随后查看对应明细。<br>
-        · 页面已内嵌全部账本数据，是可离线打开的只读归档快照。<br>
-        · 预算设置仅保存在当前浏览器，不会写回账本。
+        · 页面已内嵌全部账本数据，可离线打开；内嵌账本保持只读。<br>
+        · 点击右下角「记一笔」新增的记录，只保存在当前浏览器，不会同步到其他设备或 GitHub。<br>
+        · 预算设置同样只保存在当前浏览器，不会写回账本。
       </div>
     </details>
 
@@ -815,10 +1029,69 @@
 
     <footer class="footer">
       <span class="footer-quote">愿每一笔花费，都通向喜欢的生活。</span>
-      <span>数据来源：账本记录.csv 归档快照 · 只读 · 内嵌 971 笔记录</span>
+      <span>数据来源：账本记录.csv（内嵌 971 笔）· 本机记账仅保存在当前浏览器</span>
     </footer>
 
   </main>
+
+  <button aria-controls="entryModal" aria-haspopup="dialog" class="quick-add-fab" id="quickAddBtn" type="button">
+    <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>
+    <span>记一笔</span>
+  </button>
+
+  <div aria-labelledby="entryModalTitle" aria-modal="true" class="modal entry-modal" id="entryModal" role="dialog" hidden>
+    <section class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="entryModalTitle">记一笔</h2>
+          <p class="modal-subtitle" id="entryModalSubtitle">把这一刻的日常，轻轻收进账本。</p>
+        </div>
+        <button aria-label="关闭记账" class="icon-btn" id="closeEntryBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <form class="entry-form" id="entryForm" novalidate>
+        <div class="form-field full">
+          <label id="entryTypeLabel">收支类型</label>
+          <div aria-labelledby="entryTypeLabel" class="entry-type-toggle" role="group">
+            <button aria-pressed="true" class="entry-type-btn active" data-type="支出" type="button">− 支出</button>
+            <button aria-pressed="false" class="entry-type-btn" data-type="收入" type="button">＋ 收入</button>
+          </div>
+        </div>
+        <div class="form-field full">
+          <label for="entryAmount">金额</label>
+          <div class="entry-amount-wrap">
+            <span aria-hidden="true" class="currency">¥</span>
+            <input aria-describedby="entryStorageNote" autocomplete="off" id="entryAmount" inputmode="decimal" min="0.01" placeholder="0.00" required step="0.01" type="number">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="entryCategory">分类</label>
+          <select id="entryCategory" required>
+            <option value="">选择分类</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="entryDate">日期</label>
+          <input id="entryDate" required type="date">
+        </div>
+        <div class="form-field full">
+          <label for="entryNote">备注 <small>选填</small></label>
+          <input autocomplete="off" id="entryNote" maxlength="60" placeholder="比如：午餐、打车、工资" type="text">
+        </div>
+        <p class="entry-storage-note" id="entryStorageNote">本机记账：只保存在当前浏览器，不会同步到其他设备或 GitHub。</p>
+        <div class="form-actions">
+          <span aria-live="polite" class="form-status" id="entryStatus" role="status"></span>
+          <button class="primary-btn" id="saveEntryBtn" type="submit">保存这一笔</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div aria-live="polite" class="entry-toast" id="entryToast" role="status" hidden>
+    <span class="entry-toast-text" id="entryToastText"></span>
+    <button class="entry-toast-undo" id="undoEntryBtn" type="button">撤销</button>
+  </div>
 
   <!-- 账本数据：由 岁时账帖/data/账本记录.csv 自动生成，请勿手改 -->
   <script id="ledger-data" type="application/json">
@@ -832,6 +1105,12 @@
     const state = { mode: "month", anchor: null, category: null, search: "", page: 1, rows: [], coverageMin: null, coverageMax: null, loading: false, budgets: {} };
     const isPending = function (r) { return String(r.tip || "").indexOf("待确认") === 0; };
     const BUDGET_KEY = "suishui_budget_v1";
+    const LOCAL_LEDGER_KEY = "suishui_local_entries_v1";
+    const LOCAL_LEDGER_SOURCE = "本机记账";
+    const ENTRY_CATEGORY_DEFAULTS = {
+      支出: ["餐饮", "饮品", "零食", "水果", "交通", "购物", "日用", "服饰", "美容", "医疗", "学习", "书籍", "旅行", "休闲娱乐", "娱乐", "游戏", "运动", "社交", "礼品", "礼金", "红包", "宠物", "办公", "数码", "快递", "住房", "汽车", "通讯", "家庭", "维修", "捐赠", "其它"],
+      收入: ["工资", "年终奖", "红包", "其它"]
+    };
     const $ = function (id) { return document.getElementById(id); };
     const money = function (n) { return "¥" + Number(n || 0).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     const shortMoney = function (n) {
@@ -859,6 +1138,14 @@
       get: function (key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } },
       set: function (key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} },
       remove: function (key) { try { localStorage.removeItem(key); } catch (e) {} }
+    };
+    const readLocalEntries = function () {
+      const stored = safeStorage.get(LOCAL_LEDGER_KEY);
+      return Array.isArray(stored) ? stored.filter(function (item) { return item && typeof item === "object" && typeof item["记录编号"] === "string"; }) : [];
+    };
+    const saveLocalEntries = function (entries) {
+      try { localStorage.setItem(LOCAL_LEDGER_KEY, JSON.stringify(entries)); return true; }
+      catch (error) { return false; }
     };
     const normalize = function (row) {
       const time = String(rawValue(row["时间"]) || "");
@@ -918,7 +1205,7 @@
       catch (error) { throw new Error("页面内嵌的账本数据无法读取，请重新生成页面。"); }
       if (!Array.isArray(source)) throw new Error("页面内嵌的账本数据无法读取，请重新生成页面。");
       const ids = new Set();
-      const all = source.map(normalize).filter(function (r) {
+      const all = source.concat(readLocalEntries()).map(normalize).filter(function (r) {
         if (!r.date) return false;
         if (ids.has(r.id)) return false;
         ids.add(r.id); return true;
@@ -1249,6 +1536,7 @@
           category.appendChild(dot); category.appendChild(document.createTextNode(r.category));
           const book = document.createElement("span"); book.textContent = r.book;
           itemMeta.appendChild(clock); itemMeta.appendChild(category); itemMeta.appendChild(book);
+          if (r.source === LOCAL_LEDGER_SOURCE) { const badge = document.createElement("span"); badge.className = "local-badge"; badge.textContent = "本机"; itemMeta.appendChild(badge); }
           item.appendChild(itemTop); item.appendChild(itemMeta);
           if (r.tip) { const tip = document.createElement("div"); tip.className = "receipt-item-tip"; tip.textContent = r.tip; item.appendChild(tip); }
           items.appendChild(item);
@@ -1311,6 +1599,145 @@
       else state.anchor = new Date(a.getFullYear() + direction, a.getMonth(), Math.min(a.getDate(), 28));
       state.category = null; state.page = 1; render();
     }
+
+    let entryReturnFocus = null;
+    let toastTimer = null;
+    let lastAddedEntryId = null;
+
+    function currentEntryType() {
+      const active = document.querySelector(".entry-type-btn.active");
+      return active ? active.dataset.type : "支出";
+    }
+    function setEntryStatus(message, isError) {
+      const status = $("entryStatus");
+      status.textContent = message;
+      status.className = "form-status" + (isError ? " error" : "");
+    }
+    function fillEntryCategories(selected) {
+      const type = currentEntryType(), select = $("entryCategory");
+      const fromData = state.rows.filter(function (r) { return r.type === type; }).map(function (r) { return r.category; });
+      const categories = Array.from(new Set((ENTRY_CATEGORY_DEFAULTS[type] || []).concat(fromData)));
+      select.textContent = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = ""; placeholder.textContent = "选择分类"; placeholder.disabled = true;
+      select.appendChild(placeholder);
+      categories.forEach(function (name) {
+        const option = document.createElement("option");
+        option.value = name; option.textContent = name; select.appendChild(option);
+      });
+      select.value = selected && categories.indexOf(selected) !== -1 ? selected : "";
+    }
+    function setEntryType(type) {
+      document.querySelectorAll(".entry-type-btn").forEach(function (btn) {
+        const active = btn.dataset.type === type;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      fillEntryCategories("");
+    }
+    function openEntry() {
+      entryReturnFocus = document.activeElement;
+      $("entryForm").reset();
+      $("entryAmount").value = "";
+      $("entryNote").value = "";
+      $("entryDate").value = dateKey(new Date());
+      setEntryStatus("", false);
+      setEntryType("支出");
+      $("entryModal").hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(function () { $("entryAmount").focus(); }, 40);
+    }
+    function closeEntry() {
+      $("entryModal").hidden = true;
+      document.body.style.overflow = "";
+      if (entryReturnFocus && typeof entryReturnFocus.focus === "function") entryReturnFocus.focus();
+      entryReturnFocus = null;
+    }
+    function showEntryToast(record) {
+      lastAddedEntryId = record["记录编号"];
+      const label = record["备注"] || record["分类"];
+      const sign = record["收支类型"] === "支出" ? "-" : "+";
+      $("entryToastText").textContent = "已记下：" + label + " · " + sign + money(record["金额"]);
+      $("entryToast").hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideEntryToast, 6000);
+    }
+    function hideEntryToast() {
+      $("entryToast").hidden = true;
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    async function submitEntry() {
+      const type = currentEntryType();
+      const amountText = String($("entryAmount").value || "").trim();
+      const amountRaw = Number(amountText);
+      if (!amountText || !Number.isFinite(amountRaw) || amountRaw <= 0) {
+        setEntryStatus("请输入大于 0 的金额。", true); $("entryAmount").focus(); return;
+      }
+      if (amountRaw > 99999999.99) {
+        setEntryStatus("金额过大，请检查后再保存。", true); $("entryAmount").focus(); return;
+      }
+      const amount = Math.round((amountRaw + Number.EPSILON) * 100) / 100;
+      if (!(amount > 0)) {
+        setEntryStatus("请输入大于 0 的金额。", true); $("entryAmount").focus(); return;
+      }
+      const dateVal = $("entryDate").value, parsed = parseDate(dateVal);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal) || !parsed || dateKey(parsed) !== dateVal) {
+        setEntryStatus("请选择有效的日期。", true); $("entryDate").focus(); return;
+      }
+      const category = $("entryCategory").value;
+      if (!category) {
+        setEntryStatus("请选择分类。", true); $("entryCategory").focus(); return;
+      }
+      const note = $("entryNote").value.trim();
+      const existing = readLocalEntries();
+      let id = "";
+      do {
+        id = "LOCAL-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      } while (existing.some(function (item) { return item["记录编号"] === id; }));
+      const now = new Date();
+      const record = {
+        "记录编号": id,
+        "时间": dateVal + "T" + pad(now.getHours()) + ":" + pad(now.getMinutes()),
+        "收支类型": type,
+        "金额": amount,
+        "原始金额": type === "支出" ? -amount : amount,
+        "分类": category,
+        "账本": "默认账本",
+        "账户": "",
+        "货币": "人民币",
+        "备注": note,
+        "来源批次": LOCAL_LEDGER_SOURCE,
+        "数据提示": ""
+      };
+      existing.push(record);
+      const button = $("saveEntryBtn");
+      button.disabled = true; button.textContent = "正在记下…";
+      const saved = saveLocalEntries(existing);
+      button.disabled = false; button.textContent = "保存这一笔";
+      if (!saved) {
+        setEntryStatus("保存失败：当前浏览器无法写入本地存储，请检查隐私模式或存储权限。", true);
+        return;
+      }
+      closeEntry();
+      state.anchor = parsed;
+      state.mode = type === "支出" ? "day" : "month";
+      state.category = null; state.search = ""; state.page = 1;
+      $("searchInput").value = "";
+      await reload(false);
+      showEntryToast(record);
+    }
+    async function undoLastEntry() {
+      if (!lastAddedEntryId) { hideEntryToast(); return; }
+      const entries = readLocalEntries();
+      const next = entries.filter(function (item) { return item["记录编号"] !== lastAddedEntryId; });
+      if (next.length === entries.length) { hideEntryToast(); return; }
+      if (!saveLocalEntries(next)) { $("entryToastText").textContent = "撤销失败，请稍后再试"; return; }
+      lastAddedEntryId = null;
+      hideEntryToast();
+      await reload(false);
+    }
+
     document.querySelectorAll(".mode-tab").forEach(function (btn) {
       btn.addEventListener("click", function () { state.mode = btn.dataset.mode; state.category = null; state.page = 1; renderPeriod(); render(); });
     });
@@ -1357,6 +1784,18 @@
       state.budgets[key] = amount; safeStorage.set(BUDGET_KEY, state.budgets); safeStorage.remove(BUDGET_KEY + "_draft_" + key); renderBudget();
       $("budgetStatus").textContent = "预算已保存，这个月一起从容记账。"; renderBudget();
     });
+    $("quickAddBtn").addEventListener("click", openEntry);
+    $("closeEntryBtn").addEventListener("click", closeEntry);
+    $("entryModal").addEventListener("click", function (e) { if (e.target === this) closeEntry(); });
+    document.querySelectorAll(".entry-type-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () { setEntryType(btn.dataset.type); setEntryStatus("", false); });
+    });
+    $("entryForm").addEventListener("input", function () {
+      if ($("entryStatus").classList.contains("error")) setEntryStatus("", false);
+    });
+    $("entryForm").addEventListener("submit", function (e) { e.preventDefault(); submitEntry(); });
+    $("undoEntryBtn").addEventListener("click", undoLastEntry);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("entryModal").hidden) closeEntry(); });
     $("refreshBtn").addEventListener("click", function () { reload(true); });
     $("clearCategory").addEventListener("click", function () { state.category = null; state.page = 1; renderCategories(); renderDetails(); });
     $("searchInput").addEventListener("input", function (e) { state.search = e.target.value.trim(); state.page = 1; renderDetails(); });
