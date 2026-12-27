@@ -1,10 +1,11 @@
-# XuanXuan
+# 岁时账帖 · 森系治愈账本
 
-本仓库收录「岁时账帖 · 森系治愈账本」项目的独立页面、账本数据与开发记录。页面是单文件 HTML，账本数据已内嵌，不依赖任何在线页面运行时、外部数据库或联网接口。
+本仓库（`LuSister/KeepAcccounts`）收录「岁时账帖 · 森系治愈账本」项目的独立页面、账本数据与开发记录。页面是单文件 HTML，账本数据已内嵌，不依赖任何在线页面运行时、外部数据库或联网接口。
 
 ## 手机在线查看
 
-- 地址：https://jiaweifengnn.github.io/XuanXuan/
+- 仓库：https://github.com/LuSister/KeepAcccounts
+- 地址：https://lusister.github.io/KeepAcccounts/
 - 如果打开显示 404：请先到仓库 `Settings → Pages`，将 `Build and deployment` 的 `Source` 选为 **Deploy from a branch**，`Branch` 选 **main**、目录选 **/ (root)** 并保存，等待约 1 分钟生成后再打开。
 - 也可以把仓库根目录的 `index.html` 保存到手机，直接用浏览器离线打开；文件不依赖其他本地资源。
 
