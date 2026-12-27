@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// 刷新「岁时账帖」独立页面的内嵌账本数据：
-//   输入：岁时账帖/data/账本记录.csv（主数据） + 根目录 index.html（独立页面）
+// 刷新「平凡之路」独立页面的内嵌账本数据：
+//   输入：平凡之路/data/账本记录.csv（主数据） + 根目录 index.html（独立页面）
 //   输出：写回根目录 index.html 中 id="ledger-data" 的 JSON 数据块（页面代码不变）
-// 用法：node "岁时账帖/tools/build-standalone.mjs"
+// 用法：node "平凡之路/tools/build-standalone.mjs"
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const pagePath = path.join(root, "index.html");
-const csvPath = path.join(root, "岁时账帖", "data", "账本记录.csv");
+const csvPath = path.join(root, "平凡之路", "data", "账本记录.csv");
 
 const EXPECTED = {
   count: 971,
