@@ -996,6 +996,92 @@
       .entry-modal .primary-btn { width: 100%; }
       .entry-toast { gap: 10px; padding-left: 15px; font-size: 12px; }
     }
+
+    /* ===== 云端同步 ===== */
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cloud-open-btn {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 253, 252, .8); color: var(--ink-soft); cursor: pointer;
+      transition: background .18s ease, color .18s ease;
+    }
+    .cloud-open-btn:hover { background: var(--accent-pale); color: var(--accent); }
+    .cloud-open-btn .icon { width: 18px; height: 18px; }
+    .cloud-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #cdbdd3; box-shadow: 0 0 0 3px rgba(205, 189, 211, .2); }
+    .cloud-dot.connected { background: var(--green-deep); box-shadow: 0 0 0 3px rgba(74, 167, 149, .18); }
+    .cloud-dot.syncing { background: var(--amber); box-shadow: 0 0 0 3px rgba(227, 168, 68, .2); animation: cloud-pulse 1s ease-in-out infinite; }
+    .cloud-dot.error { background: var(--coral); box-shadow: 0 0 0 3px rgba(185, 78, 120, .18); }
+    @keyframes cloud-pulse { 50% { opacity: .4; } }
+    .cloud-body { display: grid; gap: 14px; padding: 18px 26px 26px; }
+    .cloud-section { display: grid; gap: 13px; }
+    .cloud-section[hidden] { display: none; }
+    .cloud-help {
+      margin: 0; padding: 11px 13px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(251, 233, 243, .72), rgba(236, 242, 255, .7));
+      color: var(--ink-soft); font-size: 11px; line-height: 1.8;
+    }
+    .cloud-help a { color: var(--accent); font-weight: 600; }
+    .cloud-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 15px; }
+    .cloud-form .form-field.full, .cloud-form .form-actions, .cloud-form .cloud-help { grid-column: 1 / -1; }
+    .entry-modal .form-field textarea {
+      width: 100%; min-height: 74px; padding: 10px 13px;
+      border: 1px solid rgba(177, 134, 173, .24); border-radius: 14px;
+      background: #fffdfb; color: var(--ink); font-size: 12px; line-height: 1.6;
+      resize: vertical; word-break: break-all;
+    }
+    .entry-modal .form-field textarea:focus {
+      outline: 0; border-color: var(--macaron-pink-deep);
+      box-shadow: 0 0 0 3px rgba(227, 125, 166, .14);
+    }
+    .cloud-form .form-actions { flex-wrap: wrap; }
+    .cloud-secondary-btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: 0 18px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 255, 255, .72); color: var(--accent); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background .18s ease, transform .18s ease;
+    }
+    .cloud-secondary-btn:hover:not(:disabled) { background: var(--accent-pale); transform: translateY(-1px); }
+    .cloud-secondary-btn:disabled { opacity: .55; cursor: default; }
+    .cloud-button-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .cloud-change-config { justify-self: start; margin-top: 2px; }
+    .cloud-project-line { margin: 0; color: var(--muted); font-size: 11px; word-break: break-all; }
+    .cloud-account-card {
+      display: grid; gap: 6px; padding: 16px 18px;
+      border: 1px solid rgba(255, 255, 255, .92); border-radius: 18px;
+      background: linear-gradient(135deg, rgba(227, 248, 241, .75), rgba(240, 238, 255, .72));
+    }
+    .cloud-account-card strong { color: var(--ink); font-family: var(--serif); font-size: 18px; word-break: break-all; }
+    .cloud-badge {
+      justify-self: start; display: inline-flex; align-items: center; padding: 2px 9px;
+      border-radius: 999px; background: rgba(255, 255, 255, .75);
+      color: var(--green-deep); font-size: 10px; font-weight: 700; letter-spacing: .05em;
+    }
+    .cloud-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .cloud-status { margin: 0; min-height: 18px; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+    .cloud-status.ok { color: var(--green-deep); }
+    .cloud-status.error { color: var(--coral); }
+    .cloud-status.syncing { color: var(--accent); }
+    @media (max-width: 720px) {
+      .toolbar-actions { width: 100%; gap: 8px; }
+      .toolbar-actions .cloud-open-btn, .toolbar-actions .refresh-btn {
+        flex: 1; width: auto; min-width: 0; justify-content: center; padding: 0 12px; font-size: 13px;
+      }
+      .cloud-body { padding: 16px 18px 20px; gap: 12px; }
+      .cloud-form { grid-template-columns: 1fr; gap: 12px; }
+      .cloud-form .form-field.full, .cloud-form .form-actions { grid-column: 1; }
+      .cloud-button-row { width: 100%; }
+      .cloud-button-row .primary-btn, .cloud-button-row .cloud-secondary-btn {
+        flex: 1; width: auto; min-width: 0; padding: 0 12px; font-size: 13px;
+      }
+      .cloud-actions .primary-btn, .cloud-actions .cloud-secondary-btn {
+        flex: 1; width: auto; min-width: 0; padding: 0 12px; font-size: 13px;
+      }
+      .cloud-account-card strong { font-size: 16px; }
+      .cloud-help { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-dot.syncing { animation: none; }
+    }
   </style>
 
 </head>
@@ -1017,6 +1103,7 @@
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></symbol>
       <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="8" rx="2" ry="3"/><ellipse cx="17" cy="8" rx="2" ry="3"/><ellipse cx="4.5" cy="14" rx="2" ry="2.5"/><ellipse cx="19.5" cy="14" rx="2" ry="2.5"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 3s-4-1-4-3Z"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.2 9.5 4.3 4.3 0 0 0 7 18Z"/></symbol>
       <symbol id="i-food" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M6 20h12"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></symbol>
       <symbol id="i-ride" viewBox="0 0 24 24"><path d="M5 14 7 8h10l2 6"/><rect height="6" rx="2" width="18" x="3" y="13"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M6 13h12"/></symbol>
       <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
@@ -1049,12 +1136,12 @@
         · 「每日」看当天，也可与前一天比较；同一天支出合在一张小票内。<br>
         · 「每月」点击月历上的任意日期，下方即时显示当天收支明细；可再点「查看当天小票」切换小票视图。<br>
         · 「每年」查看年度结余和 12 个月收支清单，点击月份可跳转。<br>
-        · 每天点一次「今日打卡」，会收下一句今天的鼓励；打卡记录只保存在当前浏览器。<br>
+        · 每天点一次「今日打卡」，会收下一句今天的鼓励；打卡记录默认只保存在当前浏览器，开启云端同步后会在登录设备间共享。<br>
         · 分类环图和列表都可点击，随后查看对应明细。<br>
         · 页面已内嵌全部账本数据，可离线打开；内嵌账本保持只读。<br>
-        · 点击右下角「记一笔」新增的记录，只保存在当前浏览器，不会同步到其他设备或 GitHub。<br>
+        · 点击右下角「记一笔」新增的记录默认只保存在当前浏览器；开启「云端同步」后会在登录设备间共享，但不会写入 GitHub 仓库里的账本 CSV。<br>
         · 手机快捷入口：在页面网址后加 <b>?add=1</b>，打开就会直接弹出记账表单；还可追加 <b>&amp;type=支出&amp;amount=25&amp;category=餐饮&amp;note=午餐</b> 预填内容。<br>
-        · 预算设置同样只保存在当前浏览器，不会写回账本。
+        · 预算设置默认只保存在当前浏览器；开启云端同步后会随账号同步，但不会写回账本 CSV。
       </div>
     </details>
 
@@ -1135,7 +1222,14 @@
         </label>
         <button aria-label="下一周期" class="icon-btn" id="nextPeriod"><svg class="icon"><use href="#i-right"/></svg></button>
       </div>
-      <button class="refresh-btn" id="refreshBtn"><svg class="icon"><use href="#i-refresh"/></svg>刷新数据</button>
+      <div class="toolbar-actions">
+        <button aria-controls="cloudModal" aria-haspopup="dialog" class="cloud-open-btn" id="cloudBtn" type="button">
+          <svg aria-hidden="true" class="icon"><use href="#i-cloud"/></svg>
+          <span>云端同步</span>
+          <i aria-hidden="true" class="cloud-dot" id="cloudDot"></i>
+        </button>
+        <button class="refresh-btn" id="refreshBtn"><svg class="icon"><use href="#i-refresh"/></svg>刷新数据</button>
+      </div>
     </section>
 
         <article class="panel" id="detailPanel">
@@ -1281,7 +1375,7 @@
 
     <footer class="footer">
       <span class="footer-quote">愿每一笔花费，都通向喜欢的生活。</span>
-      <span>数据来源：账本记录.csv（内嵌 971 笔）· 本机记账仅保存在当前浏览器</span>
+      <span>数据来源：账本记录.csv（内嵌 971 笔）· 本机新增与打卡默认只保存在当前浏览器，可开启云端同步</span>
     </footer>
 
   </main>
@@ -1331,12 +1425,80 @@
           <label for="entryNote">备注 <small>选填</small></label>
           <input autocomplete="off" id="entryNote" maxlength="60" placeholder="比如：午餐、打车、工资" type="text">
         </div>
-        <p class="entry-storage-note" id="entryStorageNote">本机记账：只保存在当前浏览器，不会同步到其他设备或 GitHub。</p>
+        <p class="entry-storage-note" id="entryStorageNote">本机记账：默认只保存在当前浏览器；开启「云端同步」后会随账号同步。</p>
         <div class="form-actions">
           <span aria-live="polite" class="form-status" id="entryStatus" role="status"></span>
           <button class="primary-btn" id="saveEntryBtn" type="submit">保存这一笔</button>
         </div>
       </form>
+    </section>
+  </div>
+
+  <div aria-labelledby="cloudTitle" aria-modal="true" class="modal entry-modal cloud-modal" id="cloudModal" role="dialog" hidden>
+    <section class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="cloudTitle">云端同步</h2>
+          <p class="modal-subtitle">同一个邮箱登录，两台设备自动共享记账、预算和打卡。</p>
+        </div>
+        <button aria-label="关闭云端同步" class="icon-btn" id="closeCloudBtn" type="button">
+          <svg aria-hidden="true" class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="cloud-body">
+        <div class="cloud-section" id="cloudSetup">
+          <p class="cloud-help">首次使用：在 <a href="https://supabase.com/dashboard" rel="noopener" target="_blank">supabase.com</a> 新建一个免费项目，在 <b>Project Settings → API</b> 里复制 <b>Project URL</b> 和 <b>anon public key</b> 填入下方。无需建表；数据保存在你自己的 Supabase 账号用户资料中。</p>
+          <form class="cloud-form" id="cloudConfigForm" novalidate>
+            <div class="form-field full">
+              <label for="cloudUrl">Supabase Project URL</label>
+              <input autocomplete="off" id="cloudUrl" inputmode="url" placeholder="https://xxxx.supabase.co" required spellcheck="false" type="url">
+            </div>
+            <div class="form-field full">
+              <label for="cloudAnonKey">anon public key</label>
+              <textarea autocomplete="off" id="cloudAnonKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." required rows="2" spellcheck="false"></textarea>
+            </div>
+            <div class="form-actions">
+              <span aria-live="polite" class="form-status" id="cloudConfigStatus" role="status"></span>
+              <button class="primary-btn" id="cloudConfigSaveBtn" type="submit">保存并继续</button>
+            </div>
+          </form>
+        </div>
+        <div class="cloud-section" id="cloudAuth" hidden>
+          <p class="cloud-project-line" id="cloudProjectLine"></p>
+          <form class="cloud-form" id="cloudAuthForm" novalidate>
+            <div class="form-field">
+              <label for="cloudEmail">邮箱</label>
+              <input autocomplete="email" id="cloudEmail" inputmode="email" placeholder="name@example.com" required type="email">
+            </div>
+            <div class="form-field">
+              <label for="cloudPassword">密码 <small>至少 6 位</small></label>
+              <input autocomplete="current-password" id="cloudPassword" minlength="6" placeholder="输入云端账号密码" required type="password">
+            </div>
+            <p class="cloud-help">两台设备都登录同一个云端账号即可同步。密码不会保存在本页，只会保存登录令牌；建议使用一个只用于这个账本的密码。</p>
+            <div class="form-actions">
+              <span aria-live="polite" class="form-status" id="cloudAuthStatus" role="status"></span>
+              <div class="cloud-button-row">
+                <button class="cloud-secondary-btn" id="cloudSignupBtn" type="button">注册新账号</button>
+                <button class="primary-btn" id="cloudLoginBtn" type="submit">登录并同步</button>
+              </div>
+            </div>
+            <button class="text-btn cloud-change-config" id="cloudResetConfigBtn" type="button">更换 Supabase 项目</button>
+          </form>
+        </div>
+        <div class="cloud-section" id="cloudConnected" hidden>
+          <div class="cloud-account-card">
+            <span class="cloud-badge">云端已连接</span>
+            <strong id="cloudAccountEmail">—</strong>
+            <span class="cloud-project-line" id="cloudProjectLineConnected">—</span>
+          </div>
+          <p aria-live="polite" class="cloud-status" id="cloudStatus" role="status"></p>
+          <div class="cloud-actions">
+            <button class="primary-btn" id="cloudSyncNowBtn" type="button">立即同步</button>
+            <button class="cloud-secondary-btn" id="cloudSignOutBtn" type="button">退出云端</button>
+          </div>
+          <p class="cloud-help">同步范围：本机记账、月度预算、每日打卡日期。两台设备新增的记录会自动合并，预算以最近修改为准；撤销的本机记录会通过删除标记避免重新出现。云端数据保存在你自己的 Supabase 项目中。</p>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -1364,6 +1526,12 @@
       收入: ["工资", "年终奖", "红包", "其它"]
     };
     const CHECKIN_KEY = "pingfan_checkins_v1";
+    const CLOUD_CONFIG_KEY = "pingfan_cloud_config_v1";
+    const CLOUD_SESSION_KEY = "pingfan_cloud_session_v1";
+    const CLOUD_LAST_EMAIL_KEY = "pingfan_cloud_last_email_v1";
+    const CLOUD_TOMBSTONE_KEY = "pingfan_sync_tombstones_v1";
+    const CLOUD_BUDGET_UPDATED_KEY = "pingfan_budget_updated_v1";
+    const CLOUD_DEVICE_KEY = "pingfan_sync_device_v1";
     const CHECKIN_QUOTE_SETS = {
       "诗意": [
         "风会记得每一朵花的香，时间会记得你认真走过的路。",
@@ -2185,6 +2353,359 @@
         return;
       }
       renderCheckin(true);
+      scheduleCloudSync();
+    }
+
+    let cloudSyncing = false;
+    let cloudSyncPending = false;
+    let cloudSyncTimer = null;
+    let cloudBusy = false;
+    let cloudStatusState = { kind: "", message: "" };
+
+    function writeCloudJson(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+      catch (error) { return false; }
+    }
+    function readCloudConfig() {
+      const cfg = safeStorage.get(CLOUD_CONFIG_KEY);
+      if (!cfg || typeof cfg !== "object" || typeof cfg.url !== "string" || typeof cfg.anonKey !== "string") return null;
+      return { url: cfg.url, anonKey: cfg.anonKey };
+    }
+    function readCloudSession() {
+      const session = safeStorage.get(CLOUD_SESSION_KEY);
+      if (!session || typeof session !== "object" || typeof session.access_token !== "string" || !session.access_token) return null;
+      return session;
+    }
+    function cleanCloudKey(value) { return String(value || "").replace(/\s+/g, ""); }
+    function normalizeSupabaseUrl(value) {
+      let url;
+      try { url = new URL(String(value || "").trim()); }
+      catch (error) { throw new Error("Project URL 格式不正确，请填写 https://xxxx.supabase.co。"); }
+      if (url.protocol !== "https:" || !/\.supabase\.co$/i.test(url.hostname)) throw new Error("Project URL 需要是 https://xxxx.supabase.co 这样的地址。");
+      return url.origin;
+    }
+    function cloudErrorMessage(error) {
+      const message = String(error && error.message ? error.message : error || "");
+      const code = String(error && error.code ? error.code : "");
+      if (/invalid login credentials/i.test(message) || code === "invalid_credentials") return "邮箱或密码不正确。";
+      if (/email not confirmed/i.test(message) || code === "email_not_confirmed") return "邮箱还没有确认，请先打开注册邮件里的确认链接，再回来登录。";
+      if (/already registered|already been registered|user_already_exists/i.test(message) || code === "user_already_exists") return "这个邮箱已经注册过了，请直接点「登录并同步」。";
+      if (/rate limit|too many/i.test(message) || code === "over_email_send_rate_limit") return "操作有点频繁，请稍后再试。";
+      if (/failed to fetch|networkerror|load failed|abort/i.test(message)) return "连接云端失败，请检查网络后再试。";
+      return message || "云端请求失败，请稍后再试。";
+    }
+    async function cloudRequest(path, options) {
+      const cfg = readCloudConfig();
+      if (!cfg) throw new Error("还没有配置云端项目。");
+      options = options || {};
+      const headers = { apikey: cfg.anonKey, "Content-Type": "application/json", Accept: "application/json" };
+      if (options.token) headers.Authorization = "Bearer " + options.token;
+      let controller = null, timer = null;
+      try {
+        if (typeof AbortController === "function") { controller = new AbortController(); timer = setTimeout(function () { controller.abort(); }, 20000); }
+        const response = await fetch(cfg.url + path, {
+          method: options.method || "GET", headers: headers,
+          body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+          cache: "no-store", signal: controller ? controller.signal : undefined
+        });
+        let data = null;
+        try { data = await response.json(); } catch (error) {}
+        if (!response.ok) {
+          const message = data && (data.msg || data.message || data.error_description || data.error) || ("云端请求失败（" + response.status + "）");
+          const requestError = new Error(String(message));
+          requestError.status = response.status; requestError.code = data && (data.error_code || data.error);
+          throw requestError;
+        }
+        return data;
+      } catch (error) {
+        if (error && error.name === "AbortError") throw new Error("连接云端超时，请检查网络后再试。");
+        throw error;
+      } finally { if (timer) clearTimeout(timer); }
+    }
+    function normalizeCloudSession(data, previous) {
+      if (!data || !data.access_token) return null;
+      const previousUser = previous && previous.user ? previous.user : {};
+      const user = data.user || previousUser;
+      return {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || (previous && previous.refresh_token) || "",
+        expires_at: Number(data.expires_at) || (Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600)),
+        user: { id: String(user.id || previousUser.id || ""), email: String(user.email || previousUser.email || "") }
+      };
+    }
+    async function ensureCloudSession() {
+      let session = readCloudSession();
+      if (!session) return null;
+      if (Number(session.expires_at || 0) - Math.floor(Date.now() / 1000) > 60) return session;
+      if (!session.refresh_token) { safeStorage.remove(CLOUD_SESSION_KEY); return null; }
+      try {
+        const data = await cloudRequest("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: session.refresh_token } });
+        const next = normalizeCloudSession(data, session);
+        if (!next || !writeCloudJson(CLOUD_SESSION_KEY, next)) { safeStorage.remove(CLOUD_SESSION_KEY); return null; }
+        return next;
+      } catch (error) {
+        if (error && (error.status === 400 || error.status === 401)) {
+          safeStorage.remove(CLOUD_SESSION_KEY);
+          throw new Error("云端登录已过期，请重新登录。");
+        }
+        throw error;
+      }
+    }
+    function readBudgetUpdatedAt() {
+      const value = safeStorage.get(CLOUD_BUDGET_UPDATED_KEY);
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    }
+    function readSyncTombstones() {
+      const value = safeStorage.get(CLOUD_TOMBSTONE_KEY);
+      return Array.isArray(value) ? value.filter(function (item) { return typeof item === "string" && item; }) : [];
+    }
+    function addSyncTombstone(id) {
+      if (!id) return;
+      const tombstones = readSyncTombstones();
+      if (tombstones.indexOf(id) === -1) { tombstones.push(id); safeStorage.set(CLOUD_TOMBSTONE_KEY, tombstones); }
+    }
+    function getCloudDeviceId() {
+      let id = safeStorage.get(CLOUD_DEVICE_KEY);
+      if (typeof id !== "string" || !id) {
+        id = "device-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+        safeStorage.set(CLOUD_DEVICE_KEY, id);
+      }
+      return id;
+    }
+    function localCloudSnapshot() {
+      const budgets = safeStorage.get(BUDGET_KEY);
+      return {
+        localEntries: readLocalEntries(),
+        budgets: budgets && typeof budgets === "object" && !Array.isArray(budgets) ? budgets : {},
+        budgetUpdatedAt: readBudgetUpdatedAt(),
+        checkins: readCheckinDates(),
+        tombstones: readSyncTombstones()
+      };
+    }
+    function sanitizeCloudSnapshot(raw) {
+      const snap = { localEntries: [], budgets: {}, budgetUpdatedAt: {}, checkins: [], tombstones: [] };
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return snap;
+      const entries = Array.isArray(raw.localEntries) ? raw.localEntries : [];
+      entries.forEach(function (item) {
+        if (item && typeof item === "object" && typeof item["记录编号"] === "string" && typeof item["时间"] === "string") snap.localEntries.push(item);
+      });
+      if (raw.budgets && typeof raw.budgets === "object" && !Array.isArray(raw.budgets)) {
+        Object.keys(raw.budgets).sort().forEach(function (key) {
+          const value = Number(raw.budgets[key]);
+          if (/^\d{4}-\d{2}$/.test(key) && Number.isFinite(value) && value >= 0) snap.budgets[key] = value;
+        });
+      }
+      if (raw.budgetUpdatedAt && typeof raw.budgetUpdatedAt === "object" && !Array.isArray(raw.budgetUpdatedAt)) {
+        Object.keys(raw.budgetUpdatedAt).sort().forEach(function (key) {
+          const value = Number(raw.budgetUpdatedAt[key]);
+          if (snap.budgets[key] !== undefined && Number.isFinite(value) && value >= 0) snap.budgetUpdatedAt[key] = value;
+        });
+      }
+      if (Array.isArray(raw.checkins)) {
+        const seen = new Set();
+        raw.checkins.forEach(function (value) {
+          if (typeof value !== "string" || seen.has(value)) return;
+          const date = parseDate(value);
+          if (!date || dateKey(date) !== value) return;
+          seen.add(value); snap.checkins.push(value);
+        });
+        snap.checkins.sort();
+      }
+      if (Array.isArray(raw.tombstones)) {
+        const seen = new Set();
+        raw.tombstones.forEach(function (value) { if (typeof value === "string" && value && !seen.has(value)) { seen.add(value); snap.tombstones.push(value); } });
+        snap.tombstones.sort();
+      }
+      if (snap.tombstones.length) {
+        const dead = new Set(snap.tombstones);
+        snap.localEntries = snap.localEntries.filter(function (item) { return !dead.has(item["记录编号"]); });
+      }
+      snap.localEntries.sort(function (a, b) { return String(a["时间"] || "").localeCompare(String(b["时间"] || "")) || String(a["记录编号"]).localeCompare(String(b["记录编号"])); });
+      return snap;
+    }
+    function coreCloudSnapshot(snap) {
+      return { localEntries: snap.localEntries || [], budgets: snap.budgets || {}, budgetUpdatedAt: snap.budgetUpdatedAt || {}, checkins: snap.checkins || [], tombstones: snap.tombstones || [] };
+    }
+    function mergeCloudSnapshots(remote, local) {
+      const tombstones = new Set([].concat(remote.tombstones || [], local.tombstones || []));
+      const entries = new Map();
+      (remote.localEntries || []).forEach(function (item) { entries.set(item["记录编号"], item); });
+      (local.localEntries || []).forEach(function (item) { entries.set(item["记录编号"], item); });
+      const localEntries = Array.from(entries.values()).filter(function (item) { return !tombstones.has(item["记录编号"]); }).sort(function (a, b) { return String(a["时间"] || "").localeCompare(String(b["时间"] || "")) || String(a["记录编号"]).localeCompare(String(b["记录编号"])); });
+      const budgets = {}, budgetUpdatedAt = {};
+      const keys = new Set(Object.keys(remote.budgets || {}).concat(Object.keys(local.budgets || {})));
+      keys.forEach(function (key) {
+        const remoteValue = remote.budgets[key], localValue = local.budgets[key];
+        const remoteStamp = Number(remote.budgetUpdatedAt[key] || 0), localStamp = Number(local.budgetUpdatedAt[key] || 0);
+        let value, stamp;
+        if (localStamp > remoteStamp) { value = localValue; stamp = localStamp; }
+        else if (remoteStamp > localStamp) { value = remoteValue; stamp = remoteStamp; }
+        else { value = remoteValue !== undefined ? remoteValue : localValue; stamp = remoteStamp || localStamp; }
+        if (value !== undefined) { budgets[key] = Number(value); budgetUpdatedAt[key] = stamp; }
+      });
+      const sortedBudgets = {}, sortedStamps = {};
+      Object.keys(budgets).sort().forEach(function (key) { sortedBudgets[key] = budgets[key]; sortedStamps[key] = budgetUpdatedAt[key] || 0; });
+      const checkins = Array.from(new Set([].concat(remote.checkins || [], local.checkins || []))).sort();
+      return { localEntries: localEntries, budgets: sortedBudgets, budgetUpdatedAt: sortedStamps, checkins: checkins, tombstones: Array.from(tombstones).sort() };
+    }
+    function applyMergedCloudSnapshot(snap) {
+      safeStorage.set(LOCAL_LEDGER_KEY, snap.localEntries);
+      safeStorage.set(BUDGET_KEY, snap.budgets);
+      safeStorage.set(CLOUD_BUDGET_UPDATED_KEY, snap.budgetUpdatedAt);
+      safeStorage.set(CHECKIN_KEY, snap.checkins);
+      safeStorage.set(CLOUD_TOMBSTONE_KEY, snap.tombstones);
+    }
+    function updateCloudDot() {
+      const dot = $("cloudDot"), connected = !!(readCloudConfig() && readCloudSession());
+      dot.className = "cloud-dot" + (!connected ? "" : (cloudSyncing || cloudStatusState.kind === "syncing" ? " syncing" : (cloudStatusState.kind === "error" ? " error" : " connected")));
+      $("cloudBtn").title = connected ? (cloudStatusState.message || "云端已连接") : "云端同步";
+    }
+    function setFormStatus(id, message, kind) {
+      const element = $(id); element.textContent = message || ""; element.className = "form-status" + (kind ? " " + kind : "");
+    }
+    function setCloudStatus(message, kind) {
+      cloudStatusState = { kind: kind || "", message: message || "" };
+      const element = $("cloudStatus");
+      element.textContent = cloudStatusState.message;
+      element.className = "cloud-status" + (kind ? " " + kind : "");
+      updateCloudDot();
+    }
+    function renderCloudView() {
+      const cfg = readCloudConfig(), session = readCloudSession(), connected = !!(cfg && session);
+      $("cloudSetup").hidden = connected || !!cfg;
+      $("cloudAuth").hidden = connected || !cfg;
+      $("cloudConnected").hidden = !connected;
+      if (cfg) $("cloudUrl").value = cfg.url;
+      if (cfg && !connected) $("cloudProjectLine").textContent = "当前项目：" + cfg.url;
+      if (connected) {
+        $("cloudProjectLineConnected").textContent = cfg.url;
+        $("cloudAccountEmail").textContent = session.user && session.user.email ? session.user.email : "云端账号";
+        $("cloudSyncNowBtn").disabled = cloudSyncing;
+        $("cloudSyncNowBtn").textContent = cloudSyncing ? "正在同步…" : "立即同步";
+      } else if (cfg) {
+        if (!$("cloudEmail").value) $("cloudEmail").value = safeStorage.get(CLOUD_LAST_EMAIL_KEY) || "";
+      }
+      const status = $("cloudStatus");
+      status.textContent = cloudStatusState.message || (connected ? "已连接云端，数据会自动同步。" : "");
+      status.className = "cloud-status" + (cloudStatusState.kind ? " " + cloudStatusState.kind : "");
+      updateCloudDot();
+    }
+    function openCloudModal() {
+      $("cloudModal").hidden = false;
+      document.body.style.overflow = "hidden";
+      const cfg = readCloudConfig();
+      if (cfg) $("cloudUrl").value = cfg.url;
+      renderCloudView();
+      $("closeCloudBtn").focus();
+    }
+    function closeCloudModal() {
+      $("cloudModal").hidden = true;
+      document.body.style.overflow = "";
+    }
+    function cloudResetConfig() {
+      safeStorage.remove(CLOUD_CONFIG_KEY);
+      safeStorage.remove(CLOUD_SESSION_KEY);
+      $("cloudAnonKey").value = "";
+      setFormStatus("cloudAuthStatus", "", "");
+      renderCloudView();
+      setFormStatus("cloudConfigStatus", "请填写新的 Supabase 项目信息。", "");
+      $("cloudUrl").focus();
+    }
+    async function cloudAuth(mode) {
+      if (cloudBusy) return;
+      const cfg = readCloudConfig();
+      if (!cfg) return;
+      const email = $("cloudEmail").value.trim(), password = $("cloudPassword").value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFormStatus("cloudAuthStatus", "请输入有效的邮箱地址。", "error"); $("cloudEmail").focus(); return; }
+      if (password.length < 6) { setFormStatus("cloudAuthStatus", "密码至少需要 6 位。", "error"); $("cloudPassword").focus(); return; }
+      safeStorage.set(CLOUD_LAST_EMAIL_KEY, email);
+      cloudBusy = true; $("cloudSignupBtn").disabled = true; $("cloudLoginBtn").disabled = true;
+      setFormStatus("cloudAuthStatus", mode === "signup" ? "正在注册云端账号…" : "正在登录云端…", "");
+      try {
+        let data;
+        if (mode === "signup") data = await cloudRequest("/auth/v1/signup", { method: "POST", body: { email: email, password: password } });
+        else data = await cloudRequest("/auth/v1/token?grant_type=password", { method: "POST", body: { email: email, password: password } });
+        if (!data || !data.access_token) {
+          setFormStatus("cloudAuthStatus", "注册成功！请打开邮箱点击确认链接，然后回到这里点「登录并同步」。", "");
+          $("cloudPassword").value = "";
+          return;
+        }
+        const session = normalizeCloudSession(data);
+        if (!session || !writeCloudJson(CLOUD_SESSION_KEY, session)) throw new Error("当前浏览器无法保存登录状态，请检查存储权限。");
+        $("cloudPassword").value = "";
+        cloudStatusState = { kind: "", message: "" };
+        renderCloudView();
+        await syncCloudNow({ silent: true });
+      } catch (error) {
+        setFormStatus("cloudAuthStatus", cloudErrorMessage(error), "error");
+      } finally {
+        cloudBusy = false; $("cloudSignupBtn").disabled = false; $("cloudLoginBtn").disabled = false;
+        renderCloudView();
+      }
+    }
+    async function syncCloudNow(options) {
+      options = options || {};
+      if (cloudSyncing) { cloudSyncPending = true; return false; }
+      const cfg = readCloudConfig();
+      if (!cfg || !readCloudSession()) { renderCloudView(); return false; }
+      cloudSyncing = true;
+      renderCloudView();
+      setCloudStatus("正在同步…", "syncing");
+      try {
+        const session = await ensureCloudSession();
+        if (!session) throw new Error("云端登录已过期，请重新登录。");
+        const user = await cloudRequest("/auth/v1/user", { token: session.access_token });
+        const remoteRaw = user && user.user_metadata ? user.user_metadata.ledgerSync : null;
+        const remote = sanitizeCloudSnapshot(remoteRaw);
+        const local = sanitizeCloudSnapshot(localCloudSnapshot());
+        const merged = mergeCloudSnapshots(remote, local);
+        const localCore = coreCloudSnapshot(local), mergedCore = coreCloudSnapshot(merged);
+        const remoteNeedsUpdate = !remoteRaw || JSON.stringify(coreCloudSnapshot(remote)) !== JSON.stringify(mergedCore);
+        if (remoteNeedsUpdate) {
+          const payload = Object.assign({ version: 1, updatedAt: Date.now(), deviceId: getCloudDeviceId() }, mergedCore);
+          await cloudRequest("/auth/v1/user", { method: "PUT", token: session.access_token, body: { data: { ledgerSync: payload } } });
+        }
+        if (JSON.stringify(localCore) !== JSON.stringify(mergedCore)) {
+          applyMergedCloudSnapshot(mergedCore);
+          await reload(false);
+        }
+        const now = new Date();
+        setCloudStatus("已同步 · 今天 " + pad(now.getHours()) + ":" + pad(now.getMinutes()), "ok");
+        return true;
+      } catch (error) {
+        if (error && error.status === 401) {
+          safeStorage.remove(CLOUD_SESSION_KEY);
+          renderCloudView();
+          setFormStatus("cloudAuthStatus", "登录已过期，请重新登录。", "error");
+        }
+        setCloudStatus("同步失败：" + cloudErrorMessage(error), "error");
+        return false;
+      } finally {
+        cloudSyncing = false;
+        renderCloudView();
+        updateCloudDot();
+        if (cloudSyncPending) { cloudSyncPending = false; setTimeout(function () { syncCloudNow({ silent: true }); }, 250); }
+      }
+    }
+    function scheduleCloudSync() {
+      if (!readCloudConfig() || !readCloudSession()) return;
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(function () { cloudSyncTimer = null; syncCloudNow({ silent: true }); }, 500);
+    }
+    async function cloudSignOut() {
+      const session = readCloudSession();
+      if (session) {
+        try { await cloudRequest("/auth/v1/logout", { method: "POST", token: session.access_token }); } catch (error) {}
+      }
+      safeStorage.remove(CLOUD_SESSION_KEY);
+      cloudStatusState = { kind: "", message: "" };
+      setFormStatus("cloudAuthStatus", "已退出云端，本机数据仍然保留。", "");
+      renderCloudView();
+    }
+    async function cloudStartup() {
+      renderCloudView();
+      if (!readCloudConfig() || !readCloudSession()) return;
+      await syncCloudNow({ silent: true });
     }
     function movePeriod(direction) {
       const a = state.anchor;
@@ -2361,6 +2882,7 @@
       $("searchInput").value = "";
       await reload(false);
       showEntryToast(record);
+      scheduleCloudSync();
     }
     async function undoLastEntry() {
       if (!lastAddedEntryId) { hideEntryToast(); return; }
@@ -2368,9 +2890,11 @@
       const next = entries.filter(function (item) { return item["记录编号"] !== lastAddedEntryId; });
       if (next.length === entries.length) { hideEntryToast(); return; }
       if (!saveLocalEntries(next)) { $("entryToastText").textContent = "撤销失败，请稍后再试"; return; }
+      addSyncTombstone(lastAddedEntryId);
       lastAddedEntryId = null;
       hideEntryToast();
       await reload(false);
+      scheduleCloudSync();
     }
 
     document.querySelectorAll(".mode-tab").forEach(function (btn) {
@@ -2417,8 +2941,11 @@
       e.preventDefault();
       const key = $("budgetMonth").value, amount = Number($("budgetAmount").value);
       if (!key || !Number.isFinite(amount) || amount < 0) { $("budgetStatus").textContent = "请输入有效的预算金额。"; return; }
-      state.budgets[key] = amount; safeStorage.set(BUDGET_KEY, state.budgets); safeStorage.remove(BUDGET_KEY + "_draft_" + key); renderBudget();
+      state.budgets[key] = amount; safeStorage.set(BUDGET_KEY, state.budgets);
+      const stamps = readBudgetUpdatedAt(); stamps[key] = Date.now(); safeStorage.set(CLOUD_BUDGET_UPDATED_KEY, stamps);
+      safeStorage.remove(BUDGET_KEY + "_draft_" + key); renderBudget();
       $("budgetStatus").textContent = "预算已保存，这个月一起从容记账。"; renderBudget();
+      scheduleCloudSync();
     });
     $("quickAddBtn").addEventListener("click", function () { openEntry(); });
     $("closeEntryBtn").addEventListener("click", closeEntry);
@@ -2431,9 +2958,42 @@
     });
     $("entryForm").addEventListener("submit", function (e) { e.preventDefault(); submitEntry(); });
     $("undoEntryBtn").addEventListener("click", undoLastEntry);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("entryModal").hidden) closeEntry(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!$("entryModal").hidden) closeEntry();
+      if (!$("cloudModal").hidden) closeCloudModal();
+    });
     $("checkinBtn").addEventListener("click", doCheckin);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) renderCheckin(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) return;
+      renderCheckin();
+      scheduleCloudSync();
+    });
+    window.addEventListener("online", function () { scheduleCloudSync(); });
+    $("cloudBtn").addEventListener("click", openCloudModal);
+    $("closeCloudBtn").addEventListener("click", closeCloudModal);
+    $("cloudModal").addEventListener("click", function (e) { if (e.target === this) closeCloudModal(); });
+    $("cloudConfigForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      try {
+        const url = normalizeSupabaseUrl($("cloudUrl").value);
+        const key = cleanCloudKey($("cloudAnonKey").value);
+        if (key.length < 20 || !/^[A-Za-z0-9._-]+$/.test(key)) throw new Error("anon public key 看起来不完整，请重新复制。");
+        if (!writeCloudJson(CLOUD_CONFIG_KEY, { url: url, anonKey: key })) throw new Error("当前浏览器无法保存配置，请检查隐私模式或存储权限。");
+        safeStorage.remove(CLOUD_SESSION_KEY);
+        safeStorage.remove(CLOUD_LAST_EMAIL_KEY);
+        $("cloudAnonKey").value = "";
+        setFormStatus("cloudConfigStatus", "", "");
+        setFormStatus("cloudAuthStatus", "配置已保存，请注册或登录。", "");
+        renderCloudView();
+        $("cloudEmail").focus();
+      } catch (error) { setFormStatus("cloudConfigStatus", error.message, "error"); }
+    });
+    $("cloudAuthForm").addEventListener("submit", function (e) { e.preventDefault(); cloudAuth("login"); });
+    $("cloudSignupBtn").addEventListener("click", function () { cloudAuth("signup"); });
+    $("cloudResetConfigBtn").addEventListener("click", cloudResetConfig);
+    $("cloudSyncNowBtn").addEventListener("click", function () { syncCloudNow({ silent: false }); });
+    $("cloudSignOutBtn").addEventListener("click", cloudSignOut);
     $("refreshBtn").addEventListener("click", function () { reload(true); });
     $("clearCategory").addEventListener("click", function () { state.category = null; state.page = 1; renderCategories(); renderDetails(); });
     $("searchInput").addEventListener("input", function (e) { state.search = e.target.value.trim(); state.page = 1; renderDetails(); });
@@ -2449,10 +3009,12 @@
       const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "支出明细_" + period().label + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
     const shortcutPrefill = readShortcutPrefill();
-    reload(true).then(function () {
-      if (!shortcutPrefill.open || !state.rows.length) return;
-      openEntry(shortcutPrefill);
-      clearShortcutParams();
+    reload(true).then(async function () {
+      if (shortcutPrefill.open && state.rows.length) {
+        openEntry(shortcutPrefill);
+        clearShortcutParams();
+      }
+      await cloudStartup();
     });
   })();
   </script>
